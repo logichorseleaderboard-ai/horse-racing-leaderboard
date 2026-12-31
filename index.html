@@ -7,22 +7,9 @@
     <link rel="icon" type="image/jpeg" href="favicon.png.jpg">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        /* ===== 全域樣式 ===== */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f1f5f9; padding-bottom: 70px; }
-        .nav-bottom {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: white;
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-            border-top: 1px solid #e2e8f0;
-            z-index: 100;
-        }
+        .nav-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); border-top: 1px solid #e2e8f0; z-index: 100; }
         .nav-btn { background: none; border: none; font-size: 0.75rem; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
         .nav-btn.active { color: #1e6f3f; font-weight: bold; }
         .nav-btn span:first-child { font-size: 1.4rem; }
@@ -49,25 +36,8 @@
         .lock-msg { background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 12px; text-align: center; margin-bottom: 12px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 8px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.8rem; }
-        .password-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-        .password-box {
-            background: white;
-            padding: 30px;
-            border-radius: 24px;
-            text-align: center;
-            min-width: 280px;
-        }
+        .password-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .password-box { background: white; padding: 30px; border-radius: 24px; text-align: center; min-width: 280px; }
         .password-box input { width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 1rem; }
         .password-box button { width: auto; padding: 10px 20px; margin: 0 8px; display: inline-block; background: #1e6f3f; color: white; border: none; border-radius: 40px; font-weight: bold; cursor: pointer; }
         .password-box button.secondary { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
@@ -84,30 +54,11 @@
         .bet-type-group { background: #f8fafc; padding: 12px; border-radius: 16px; margin-bottom: 12px; }
         .rank-table { margin-top: 20px; font-size: 0.8rem; }
         .rank-table th { background: #e6f7ec; }
-        .race-buttons-container {
-            overflow-x: auto;
-            white-space: nowrap;
-            padding: 8px 0;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
-        }
+        .race-buttons-container { overflow-x: auto; white-space: nowrap; padding: 8px 0; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
         .race-buttons-container::-webkit-scrollbar { height: 4px; }
         .race-buttons-container::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
         .race-buttons-container::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
-        .race-btn {
-            display: inline-block;
-            padding: 8px 8px;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #334155;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-            min-width: 30px;
-        }
+        .race-btn { display: inline-block; padding: 8px 8px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 30px; font-size: 0.85rem; font-weight: 500; color: #334155; cursor: pointer; transition: all 0.2s; text-align: center; min-width: 30px; }
         .race-btn.active { background: #1e6f3f; border-color: #1e6f3f; color: white; }
         .race-btn:hover { background: #e2e8f0; }
         .race-btn.active:hover { background: #1e6f3f; }
@@ -115,7 +66,6 @@
         .inline-buttons button { flex: 1; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
         @media (max-width: 480px) { .inline-buttons button { padding: 6px 8px; font-size: 0.75rem; } }
         @media (max-width: 600px) { #detail-page .flex-row { flex-direction: column; gap: 8px; } }
-        /* 平頭輸入樣式 */
         .rank-input-row { display: flex; gap: 8px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
         .rank-input-row input { width: auto; flex: 1; min-width: 60px; }
         .rank-input-row button { width: auto; padding: 4px 8px; background: #ef4444; }
@@ -132,29 +82,23 @@
 <body>
 
 <div class="container" id="app">
-    <!-- 排位頁 -->
     <div id="ranking-page" class="page active-page">
-        <!-- 新增：是日重心馬 -->
           <div id="focusHorsesCard" class="card" style="display:none;">
             <h2>🔥 是日重心馬</h2>
             <div id="focusHorsesContent"></div>
           </div>
         <div class="card"><h2>📊 排位熱度</h2><div class="form-group"><label>場次</label><div class="race-buttons-container"><div id="rankRaceButtons" style="display: inline-flex; gap: 6px;"></div></div></div><div id="rankChart"></div></div>
     </div>
-    <!-- 詳情頁 -->
     <div id="detail-page" class="page">
         <div class="card"><h2>🔍 投注詳情</h2><div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;"><div class="form-group" style="flex: 1; min-width: 120px;"><label>賽日</label><select id="detailRaceDate"></select></div><div class="form-group" style="flex: 1; min-width: 120px;"><label>參賽者</label><select id="detailUserSelect"><option value="all">全部參賽者</option></select></div><div class="form-group" style="flex: 1; min-width: 100px;"><label>場次</label><select id="detailRaceNo"><option value="all">全部場次</option></select></div></div><div id="detailList"></div></div>
     </div>
-<!-- ========= 投注頁 ========= -->
+
 <div id="input-page" class="page">
-    <!-- PIN 登入區 -->
     <div id="pinLoginArea" class="card">
         <h2>🔐 參賽者登入</h2>
         <div class="form-group">
             <label>選擇您的名稱</label>
-            <select id="loginParticipantSelect">
-                <option value="">-- 請選擇 --</option>
-            </select>
+            <select id="loginParticipantSelect"><option value="">-- 請選擇 --</option></select>
         </div>
         <div class="form-group">
             <label>PIN 碼 (4位數字)</label>
@@ -162,29 +106,20 @@
             <div id="loginError" class="error-msg" style="display:none; margin-top: 6px;"></div>
         </div>
         <button id="loginBtn">🔓 登入</button>
-        
-        <!-- ★★★ 新增：自助報名按鈕 ★★★ -->
         <div style="margin-top: 15px; text-align: center;">
-            <button id="openRegisterBtn" onclick="openRegisterModal(event)" style="background: #475569; padding: 10px; font-size: 0.85rem; width: 100%;">
-                📝 新用戶自助報名
-            </button>
+            <button id="openRegisterBtn" onclick="openRegisterModal(event)" style="background: #475569; padding: 10px; font-size: 0.85rem; width: 100%;">📝 新用戶自助報名</button>
         </div>
-
         <div id="loginStatus" class="info-note" style="margin-top: 10px;"></div>
-        <div class="info-note" style="margin-top: 10px;">
-            📌 首次使用請輸入預設 PIN 碼 <strong>0000</strong>，登入後可自行修改 PIN 碼。
-        </div>
+        <div class="info-note" style="margin-top: 10px;">📌 首次使用請輸入預設 PIN 碼 <strong>0000</strong>，登入後可自行修改 PIN 碼。</div>
     </div>
 
-    <!-- 投注內容區 (登入後顯示) -->
     <div id="betContentArea" style="display: none;">
         <div id="countdownContainer" style="background: #f1f5f9; padding: 10px; border-radius: 12px; margin-bottom: 15px; text-align: center;">
             <span>⏰ 距離封盤時間: </span>
             <span id="countdownDisplay" style="font-size: 1.2rem; font-weight: bold;">--:--:--</span>
         </div>
         <div id="inputLockMsg" class="lock-msg" style="display:none;">🔒 目前封盤中，暫停接受新投注</div>
-        
-        <!-- 當前登入資訊 -->
+
         <div class="card" style="background: #e6f7ec; padding: 12px 16px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
                 <div>
@@ -200,7 +135,6 @@
             <div id="betCountDisplay" style="font-size: 0.8rem; color: #475569; margin-top: 4px;"></div>
         </div>
 
-        <!-- 新增/編輯投注表單 -->
         <div class="card">
             <h2 id="formTitle">✍️ 自由分配注數 (每注$10，總額固定$120)</h2>
             <div class="info-note">
@@ -210,26 +144,14 @@
                 <p>• 下個賽日: <span id="nextRaceDateDisplay" style="font-weight: bold;"></span></p>
             </div>
             <form id="betForm">
-                <div class="form-group">
-                    <label>賽日</label>
-                    <input type="text" id="inputRaceDate" readonly>
-                </div>
-                <div class="form-group">
-                    <label>場次</label>
-                    <select id="inputRaceNo"></select>
-                </div>
+                <div class="form-group"><label>賽日</label><input type="text" id="inputRaceDate" readonly></div>
+                <div class="form-group"><label>場次</label><select id="inputRaceNo"></select></div>
                 <div class="form-group">
                     <label>選擇馬匹 (最多3匹)</label>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <div style="flex: 1; min-width: 80px;">
-                            <select id="horse1"><option value="">-- 請選擇 --</option></select>
-                        </div>
-                        <div style="flex: 1; min-width: 80px;">
-                            <select id="horse2"><option value="">-- 請選擇 --</option></select>
-                        </div>
-                        <div style="flex: 1; min-width: 80px;">
-                            <select id="horse3"><option value="">-- 請選擇 --</option></select>
-                        </div>
+                        <div style="flex: 1; min-width: 80px;"><select id="horse1"><option value="">-- 請選擇 --</option></select></div>
+                        <div style="flex: 1; min-width: 80px;"><select id="horse2"><option value="">-- 請選擇 --</option></select></div>
+                        <div style="flex: 1; min-width: 80px;"><select id="horse3"><option value="">-- 請選擇 --</option></select></div>
                     </div>
                 </div>
                 <div id="horsesCountWarning" class="error-text"></div>
@@ -252,7 +174,11 @@
                 <div class="bet-type-group" id="quinellaGroup"><h4>🔗 連贏</h4><input type="number" id="quinellaUnits" placeholder="組數" min="0" step="1" value="0"><div id="quinellaMultiplier" class="bet-limit">組合倍數: -</div></div>
                 <div class="bet-type-group" id="quinellaPlaceGroup"><h4>🎯 位置Q</h4><input type="number" id="quinellaPlaceUnits" placeholder="組數" min="0" step="1" value="0"><div id="quinellaPlaceMultiplier" class="bet-limit">組合倍數: -</div></div>
                 <div id="totalUnitsError" class="error-text"></div>
-                <div class="form-group"><label>投注原因 (選填)</label><textarea id="betReason" rows="2"></textarea></div>
+                <div class="form-group">
+                    <label>投注原因 <span style="color:#ef4444;">*</span>（必須 20 字或以上）</label>
+                    <textarea id="betReason" rows="3" required minlength="20" placeholder="請填寫投注原因（最少 20 字）"></textarea>
+                    <div id="reasonCharCount" class="bet-limit">已輸入 0 字</div>
+                </div>
                 <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap;">
                     <button type="submit" id="submitBtn" style="flex: 1; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap;">確認投注 (總額 $120)</button>
                     <button type="button" id="clearBetForm" class="secondary" style="flex: 1; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap;">清除</button>
@@ -261,32 +187,23 @@
             </form>
         </div>
 
-        <!-- 我的投注列表 -->
         <div class="card">
             <h3>📋 我的投注 (下個賽日)</h3>
-            <div id="myBetsList">
-                <div class="info-note">載入中...</div>
-            </div>
+            <div id="myBetsList"><div class="info-note">載入中...</div></div>
         </div>
     </div>
 
-    <!-- ========== 修改 PIN 碼彈出視窗 ========== -->
     <div id="changePinModal" class="password-overlay" style="display: none;">
         <div class="password-box">
             <h3>🔑 修改 PIN 碼</h3>
-            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 8px;">
-                參賽者: <strong id="changePinUserDisplay"></strong>
-            </p>
+            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 8px;">參賽者: <strong id="changePinUserDisplay"></strong></p>
             <div style="text-align: left; margin-top: 12px;">
                 <label style="font-size: 0.8rem; font-weight: 500;">目前 PIN 碼</label>
-                <input type="password" id="currentPinInput" placeholder="請輸入目前 PIN 碼" maxlength="4"
-                       style="width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; letter-spacing: 8px; font-size: 1.1rem;">
+                <input type="password" id="currentPinInput" placeholder="請輸入目前 PIN 碼" maxlength="4" style="width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; letter-spacing: 8px; font-size: 1.1rem;">
                 <label style="font-size: 0.8rem; font-weight: 500;">新 PIN 碼</label>
-                <input type="password" id="newPinInputChange" placeholder="請輸入 4 位數字" maxlength="4"
-                       style="width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; letter-spacing: 8px; font-size: 1.1rem;">
+                <input type="password" id="newPinInputChange" placeholder="請輸入 4 位數字" maxlength="4" style="width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; letter-spacing: 8px; font-size: 1.1rem;">
                 <label style="font-size: 0.8rem; font-weight: 500;">確認新 PIN 碼</label>
-                <input type="password" id="confirmPinInput" placeholder="請再次輸入新 PIN 碼" maxlength="4"
-                       style="width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; letter-spacing: 8px; font-size: 1.1rem;">
+                <input type="password" id="confirmPinInput" placeholder="請再次輸入新 PIN 碼" maxlength="4" style="width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; letter-spacing: 8px; font-size: 1.1rem;">
                 <div id="changePinError" class="error-msg" style="display: none; margin-bottom: 8px;"></div>
             </div>
             <div style="display: flex; justify-content: center; gap: 15px; margin-top: 12px;">
@@ -296,11 +213,8 @@
         </div>
     </div>
 
-    <!-- ========== 自助報名彈出視窗 ========== -->
     <div id="registerModal" class="password-overlay" style="display: none; z-index: 2000;">
         <div class="password-box" style="min-width: 300px;">
-            
-            <!-- 報名表單區 -->
             <div id="registerFormArea">
                 <h3 style="color: #1e6f3f; margin-bottom: 15px;">📝 新用戶報名</h3>
                 <div class="form-group" style="text-align: left;">
@@ -308,22 +222,17 @@
                     <input type="text" id="registerNameInput" placeholder="請輸入名稱" style="width: 100%; padding: 10px; margin-top: 5px;">
                 </div>
                 <div id="registerError" class="error-msg" style="display: none; text-align: left;"></div>
-                
                 <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
                     <button id="registerSubmitBtn" style="background: #1e6f3f;">確認報名</button>
                     <button id="registerCancelBtn" class="secondary">取消</button>
                 </div>
             </div>
-
-            <!-- 報名成功及付款區 (預設隱藏) -->
             <div id="registerPaymentArea" style="display: none;">
               <h3 style="color: #16a34a; margin-bottom: 10px;">✅ 報名成功！</h3>
               <p style="font-size: 0.85rem; color: #475569; margin-bottom: 15px;">
                 您嘅預設 PIN 碼為 <strong style="color: #b91c1c; font-size: 1.2rem;">0000</strong><br>
                 報名費為$50，請付款後點擊下方按鈕發送截圖待管理員審核。
               </p>
-
-              <!-- FPS 資訊 -->
               <div style="background: #f8fafc; border-radius: 12px; padding: 15px; margin-bottom: 15px; text-align: left; border: 1px solid #e2e8f0;">
                 <h4 style="color: #1e293b; margin-bottom: 8px; font-size: 0.95rem;">1️⃣ FPS / 銀行轉帳</h4>
                 <div style="font-size: 0.85rem; line-height: 1.5; color: #334155;">
@@ -332,80 +241,50 @@
                   <div>帳戶名稱：Logic Horse Limited</div>
                 </div>
               </div>
-
-              <!-- PayMe QR Code (請確保 payme.jpg 存在) -->
               <div style="background: #f8fafc; border-radius: 12px; padding: 15px; margin-bottom: 15px; text-align: center; border: 1px solid #e2e8f0;">
                 <h4 style="color: #1e293b; margin-bottom: 8px; font-size: 0.95rem;">2️⃣ PayMe 轉賬</h4>
                 <img src="payme.jpg" alt="PayMe QR Code" style="width: 200px; height: 200px; border-radius: 8px; margin: 0 auto; display: block;">
               </div>
-
-              <!-- WhatsApp 按鈕 -->
-              <a id="whatsappSendBtn" href="#" target="_blank" style="display: block; background: #25D366; color: white; text-decoration: none; padding: 12px; border-radius: 40px; font-weight: bold; margin-bottom: 10px;">
-                💬 發送付款截圖給管理員
-              </a>
-
+              <a id="whatsappSendBtn" href="#" target="_blank" style="display: block; background: #25D366; color: white; text-decoration: none; padding: 12px; border-radius: 40px; font-weight: bold; margin-bottom: 10px;">💬 發送付款截圖給管理員</a>
               <button id="closePaymentBtn" class="secondary" style="width: 100%;">我已發送，關閉視窗</button>
             </div>
         </div>
     </div>
 </div>
-    <!-- 分析頁 -->
+
     <div id="stats-page" class="page">
-        <div class="card"><h2>📈 數據分析 (當月)</h2><div class="form-group"><label>參賽者</label><select id="statsUserSelect"></select></div><div id="statsDisplay"></div></div>
-        <div class="card"><h2>🏆 當月參賽者排名</h2><div id="monthDisplay" class="info-note" style="margin-bottom:12px;">載入月份中...</div><div id="rankingTableContainer" style="overflow-x:auto;"><table class="rank-table" id="rankingTable"><thead><th>排名</th><th>參賽者</th><th>總投入</th><th>總利潤</th><th>回報率</th></thead><tbody><td colspan="5">載入中...</td></tbody></table></div></div>
+        <div class="card"><h2>📈 數據分析 (最近 8 個賽日)</h2><div class="form-group"><label>參賽者</label><select id="statsUserSelect"></select></div><div id="statsDisplay"></div></div>
+        <div class="card"><h2>🏆 參賽者排名</h2><div id="monthDisplay" class="info-note" style="margin-bottom:12px;">載入中...</div><div id="rankingTableContainer" style="overflow-x:auto;"><table class="rank-table" id="rankingTable"><thead><th>排名</th><th>參賽者</th><th>總投入</th><th>總利潤</th><th>回報率</th></thead><tbody><td colspan="5">載入中...</td></tbody></table></div></div>
     </div>
-    <!-- 賽果頁 -->
+
     <div id="result-page" class="page">
       <div class="card">
         <h2>🏁 賽果派彩表</h2>
-        <div class="form-group">
-          <label>賽日</label>
-          <select id="resultRaceDate"></select>
-        </div>
-        <div class="form-group">
-          <label>場次</label>
-          <select id="resultRaceNo"></select>
-        </div>
+        <div class="form-group"><label>賽日</label><select id="resultRaceDate"></select></div>
+        <div class="form-group"><label>場次</label><select id="resultRaceNo"></select></div>
         <button id="loadResultBtn" style="background:#1e6f3f;">🔄 載入派彩表</button>
         <div id="resultDisplay" style="margin-top:16px;"></div>
       </div>
     </div>
-    
-<!-- 管理頁 -->
+
 <div id="admin-page" class="page">
-  
-  <!-- 管理員驗證區塊 (預設顯示) -->
   <div id="adminAuth" class="card">
     <input type="password" id="adminPwd" placeholder="請輸入管理密碼">
     <button onclick="verifyAdmin()" style="margin-top:8px;">驗證</button>
   </div>
 
-  <!-- 管理員功能面板 (驗證成功後才顯示) -->
   <div id="adminPanel" style="display:none;">
-    
-    <!-- 封盤與扣款設定 -->
     <div class="card">
       <h3>⏰ 封盤與扣款設定</h3>
-      <div class="form-group">
-        <label>封盤時間 (賽日當天停止投注)</label>
-        <input type="time" id="cutoffTime" step="1" value="15:45:00">
-      </div>
-      <div class="form-group" style="margin-top: 10px;">
-        <label style="color: #b91c1c;">自動扣款時間 (未投注者扣 $120)</label>
-        <input type="time" id="autoDeductTime" step="1" value="18:00:00">
-        <div class="bet-limit">到達此時間後，系統會自動為未投注者扣款</div>
-      </div>
+      <div class="form-group"><label>封盤時間 (賽日當天停止投注)</label><input type="time" id="cutoffTime" step="1" value="15:45:00"></div>
+      <div class="form-group" style="margin-top: 10px;"><label style="color: #b91c1c;">自動扣款時間 (未投注者扣 $120)</label><input type="time" id="autoDeductTime" step="1" value="18:00:00"><div class="bet-limit">到達此時間後，系統會自動為未投注者扣款</div></div>
       <button id="saveCutoffTimeBtn" class="btn" style="background:#475569; margin-top: 10px;">💾 儲存設定</button>
       <div id="cutoffTimeStatus" class="info-note" style="margin-top:10px;"></div>
     </div>
 
-    <!-- 報名管理設定 -->
     <div class="card">
       <h3>📝 報名管理設定</h3>
-      <div class="form-group">
-        <label>付款連結 (PayMe / FPS / Stripe 等)</label>
-        <input type="text" id="paymentLinkInput" placeholder="https://...">
-      </div>
+      <div class="form-group"><label>付款連結 (PayMe / FPS / Stripe 等)</label><input type="text" id="paymentLinkInput" placeholder="https://..."></div>
       <div style="display: flex; gap: 10px; margin-top: 15px;">
         <button id="savePaymentLinkBtn" class="btn" style="background: #475569; flex: 1;">💾 儲存付款連結</button>
         <button id="toggleRegistrationBtn" class="btn" style="flex: 1;">🔴 截止報名</button>
@@ -413,75 +292,60 @@
       <div id="registrationStatusMsg" class="info-note" style="margin-top: 10px;"></div>
     </div>
 
-    <!-- 自動結算 -->
     <div class="card">
       <h3>🏁 自動結算賽果</h3>
-      <div class="form-group">
-        <label>選擇賽日</label>
-        <select id="autoSettleRaceDate"></select>
-      </div>
+      <div class="form-group"><label>選擇賽日</label><select id="autoSettleRaceDate"></select></div>
       <button id="autoSettleBtn" class="btn" style="background:#1e6f3f;">🔄 執行自動結算</button>
       <div id="autoSettleMsg" class="info-note" style="margin-top:10px; display:none;"></div>
     </div>
 
-    <!-- 人員管理 -->
     <div class="card">
-      <h3>人員管理</h3>
+      <h3>人員管理 <span style="font-size:0.75rem; color:#64748b; font-weight:normal;">（上限 15 人）</span></h3>
       <div style="display: flex; gap: 8px; align-items: center;">
         <input type="text" id="newUserName" placeholder="新參賽者" style="flex: 1;">
         <button onclick="addParticipant()" style="background:#334155; width: auto; padding: 10px 15px; margin: 0;">➕ 新增</button>
         <button onclick="deleteAllParticipants()" style="background:#b91c1c; width: auto; padding: 10px 15px; margin: 0;">🗑️ 全刪</button>
       </div>
-      <!-- ★ 必須有此 div，否則會出錯 -->
       <div id="participantList" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px;"></div>
     </div>
 
-    <!-- 賽日管理 -->
     <div class="card">
-      <h3>賽日管理</h3>
+      <h3>賽日管理 <span style="font-size:0.75rem; color:#64748b; font-weight:normal;">（每 8 日一期，過第 4 日淘汰最後 5 名）</span></h3>
       <div style="display: flex; gap: 8px; align-items: center;">
         <input type="date" id="newRaceDate" style="flex: 1;">
         <button onclick="addRaceDay()" style="background:#334155; width: auto; padding: 10px 15px; margin: 0;">📅 新增</button>
         <button onclick="deleteAllRaceDays()" style="background:#b91c1c; width: auto; padding: 10px 15px; margin: 0;">🗑️ 全刪</button>
       </div>
-      <!-- ★ 必須有此 div -->
       <div id="raceDayList" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px;"></div>
+      <div id="periodInfo" class="info-note" style="margin-top:8px;"></div>
+      <div style="margin-top:8px;">
+        <button onclick="manualCheckEliminate()" style="background:#b91c1c; width:auto; padding:8px 16px;">🏁 手動檢查淘汰</button>
+      </div>
     </div>
 
-    <!-- PIN 碼管理 -->
     <div class="card">
       <h3>🔐 PIN 碼管理</h3>
-      <div class="form-row">
-        <label>參賽者</label>
-        <select id="pinParticipantSelect"></select>
-      </div>
+      <div class="form-row"><label>參賽者</label><select id="pinParticipantSelect"></select></div>
       <div class="form-row">
         <label>新 PIN 碼</label>
         <input type="password" id="newPinInput" placeholder="4 位數字" maxlength="4" style="width: 120px; text-align: center; letter-spacing: 8px; font-size: 1.2rem;">
         <button onclick="updatePin()" style="width: auto;">✏️ 更新</button>
         <button onclick="resetPin(document.getElementById('pinParticipantSelect').value)" style="width: auto; background: #f59e0b;">🔄 隨機重設</button>
       </div>
-      <!-- ★ 必須有此 div -->
       <div id="pinList" style="margin-top: 12px; max-height: 400px; overflow-y: auto;"></div>
-      
       <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
         <button onclick="batchResetAllPins()" style="background: #b91c1c; width: auto; padding: 6px 20px;">🔄 批次重設所有 PIN 碼</button>
         <button onclick="exportPins()" style="background: #475569; width: auto; padding: 6px 20px;">📥 匯出 PIN 碼 (CSV)</button>
       </div>
-      <div class="info-note" style="margin-top: 12px;">
-        💡 新參賽者預設 PIN 碼為 <strong>0000</strong>。管理員可個別重設或批次重設所有 PIN 碼。
-      </div>
+      <div class="info-note" style="margin-top: 12px;">💡 新參賽者預設 PIN 碼為 <strong>0000</strong>。管理員可個別重設或批次重設所有 PIN 碼。</div>
     </div>
 
-    <!-- 所有投注紀錄 -->
     <div class="card">
       <h3>所有投注紀錄</h3>
-      <!-- ★ 必須有此 div -->
       <div id="adminBetsList"></div>
     </div>
-
-  </div> <!-- 結束 adminPanel -->
-</div> <!-- 結束 admin-page -->
+  </div>
+</div>
 
 <div class="nav-bottom">
     <button class="nav-btn" data-page="ranking"><span>📊</span><span>熱度</span></button>
@@ -497,48 +361,46 @@
     const SUPABASE_URL = "https://dmgauesvjpelufjrnlzf.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRtZ2F1ZXN2anBlbHVmanJubHpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyOTE5MTAsImV4cCI6MjA5Mjg2NzkxMH0.IHezXCywHMpKW7t6V9wAXVab-9j8O5Rg2uRu2WvLzk4";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    
+
+    // ===== 新規則常量 =====
+    const MAX_PARTICIPANTS = 15;       // 限 15 人參與
+    const RACES_PER_PERIOD = 8;        // 每期 8 個賽日
+    const ELIMINATE_AFTER = 4;         // 過第 4 日後淘汰
+    const ELIMINATE_COUNT = 5;         // 淘汰最後 5 名
+    const STATS_RACE_COUNT = 8;        // 統計用最近 8 個賽日
+    const REASON_MIN_LEN = 20;         // 投注原因最少 20 字
+    const ADMIN_PASSWORD = '8888';     // 管理密碼（可自行修改）
+
     let participants = [], raceDays = [], currentRaceDate = null, adminUnlocked = false, resultUnlocked = false, betUnlocked = false;
     let countdownInterval = null;
     let currentCutoffTime = '19:00:00';
     let currentAutoDeductTime = '19:30:00';
     let serverHKTime = null;
     let lastSyncTime = 0;
-    
-    // ========== PIN 碼登入相關變數 ==========
     let loggedInUser = null;
     let loginExpiry = null;
-    const LOGIN_DURATION = 2 * 60 * 60 * 1000; // 2 小時
-    
-    // ========== 儲存系統時間設定 ==========
-async function saveCutoffTime() {
-    const cutoffVal = document.getElementById('cutoffTime').value;
-    const autoDeductVal = document.getElementById('autoDeductTime').value;
-    
-    if (!cutoffVal || !autoDeductVal) { alert("請輸入完整時間"); return; }
-    
-    // 格式化時間為 HH:MM:SS
-    let normalizedCutoff = cutoffVal.split(':').length === 2 ? cutoffVal + ':00' : cutoffVal;
-    let normalizedAuto = autoDeductVal.split(':').length === 2 ? autoDeductVal + ':00' : autoDeductVal;
+    const LOGIN_DURATION = 2 * 60 * 60 * 1000;
 
-    try {
-        const { error } = await supabaseClient.from('system_settings').upsert([
-            { key: 'cutoff_time', value: normalizedCutoff },
-            { key: 'auto_deduct_time', value: normalizedAuto }
-        ], { onConflict: 'key' });
-        
-        if (error) throw error;
-        
-        currentCutoffTime = normalizedCutoff;
-        currentAutoDeductTime = normalizedAuto;
-        updateTimeUI();
-        alert("✅ 時間設定已更新");
-    } catch (err) { 
-        alert("儲存失敗: " + err.message); 
+    // ========== 儲存系統時間設定 ==========
+    async function saveCutoffTime() {
+        const cutoffVal = document.getElementById('cutoffTime').value;
+        const autoDeductVal = document.getElementById('autoDeductTime').value;
+        if (!cutoffVal || !autoDeductVal) { alert("請輸入完整時間"); return; }
+        let normalizedCutoff = cutoffVal.split(':').length === 2 ? cutoffVal + ':00' : cutoffVal;
+        let normalizedAuto = autoDeductVal.split(':').length === 2 ? autoDeductVal + ':00' : autoDeductVal;
+        try {
+            const { error } = await supabaseClient.from('system_settings').upsert([
+                { key: 'cutoff_time', value: normalizedCutoff },
+                { key: 'auto_deduct_time', value: normalizedAuto }
+            ], { onConflict: 'key' });
+            if (error) throw error;
+            currentCutoffTime = normalizedCutoff;
+            currentAutoDeductTime = normalizedAuto;
+            updateTimeUI();
+            alert("✅ 時間設定已更新");
+        } catch (err) { alert("儲存失敗: " + err.message); }
     }
-}
-    
-    // ========== 計算距離封盤的秒數 ==========
+
     function getSecondsUntilCutoff(raceDate, cutoffTimeStr) {
         if (!raceDate || !cutoffTimeStr) return -1;
         try {
@@ -548,8 +410,7 @@ async function saveCutoffTime() {
             return Math.floor((cutoffDateTime - hkNow) / 1000);
         } catch (err) { console.error("計算封盤時間錯誤:", err); return -1; }
     }
-    
-    // ========== 格式化倒數計時 ==========
+
     function formatCountdown(seconds) {
         if (seconds <= 0) return "已封盤";
         if (seconds < 0) return "--:--:--";
@@ -560,115 +421,74 @@ async function saveCutoffTime() {
         if (minutes > 0) return `${minutes}分鐘 ${secs}秒`;
         return `${secs}秒`;
     }
-    
-// ========== 更新倒數計時顯示 ==========
-function updateCountdownDisplay() {
-    const raceDate = document.getElementById('inputRaceDate')?.value;
-    const countdownEl = document.getElementById('countdownDisplay');
-    const submitBtn = document.getElementById('submitBtn');
-    const lockMsg = document.getElementById('inputLockMsg');
-    
-    if (!raceDate) { 
-        if (countdownEl) countdownEl.innerHTML = '請選擇賽日'; 
-        return; 
-    }
-    
-    // 計算距離封盤時間
-    const secondsLeft = getSecondsUntilCutoff(raceDate, currentCutoffTime);
-    
-    if (countdownEl) {
-        countdownEl.innerHTML = formatCountdown(secondsLeft);
-        if (secondsLeft <= 60 && secondsLeft > 0) { 
-            countdownEl.style.color = '#ef4444'; 
-            countdownEl.style.fontWeight = 'bold'; 
-        } else { 
-            countdownEl.style.color = ''; 
-            countdownEl.style.fontWeight = ''; 
+
+    function updateCountdownDisplay() {
+        const raceDate = document.getElementById('inputRaceDate')?.value;
+        const countdownEl = document.getElementById('countdownDisplay');
+        const submitBtn = document.getElementById('submitBtn');
+        const lockMsg = document.getElementById('inputLockMsg');
+        if (!raceDate) { if (countdownEl) countdownEl.innerHTML = '請選擇賽日'; return; }
+        const secondsLeft = getSecondsUntilCutoff(raceDate, currentCutoffTime);
+        if (countdownEl) {
+            countdownEl.innerHTML = formatCountdown(secondsLeft);
+            if (secondsLeft <= 60 && secondsLeft > 0) { countdownEl.style.color = '#ef4444'; countdownEl.style.fontWeight = 'bold'; }
+            else { countdownEl.style.color = ''; countdownEl.style.fontWeight = ''; }
         }
-    }
-    
-    if (secondsLeft <= 0) {
-        // 已封盤：禁用投注按鈕
-        if (submitBtn) submitBtn.disabled = true;
-        if (lockMsg) { 
-            lockMsg.style.display = 'block'; 
-            lockMsg.innerHTML = `🔒 已封盤 (賽日 ${raceDate} ${currentCutoffTime} 截止)`; 
-        }
-
-        // ★★★ 前端已不再執行自動扣款，交由 Supabase Cron Job 處理 ★★★
-
-        // 只保留封盤後自動載入重心馬
-        if (!window._focusHorsesLoaded) {
-            window._focusHorsesLoaded = true;
-            loadFocusHorses();
-        }
-
-    } else {
-        // 未封盤：開放投注
-        if (submitBtn) submitBtn.disabled = false;
-        if (lockMsg) lockMsg.style.display = 'none';
-        
-        // 重置重心馬狀態
-        window._focusHorsesLoaded = false;
-        const card = document.getElementById('focusHorsesCard');
-        if (card) card.style.display = 'none';
-    }
-}
-    
-    // ========== 載入系統時間設定 ==========
-async function loadCutoffTime() {
-    try {
-        const { data, error } = await supabaseClient.from('system_settings').select('key, value').in('key', ['cutoff_time', 'auto_deduct_time']);
-        
-        if (!error && data) {
-            const cutoff = data.find(d => d.key === 'cutoff_time');
-            const autoDeduct = data.find(d => d.key === 'auto_deduct_time');
-
-            // 確保有值且格式正確，否則使用預設值
-            if (cutoff && cutoff.value && cutoff.value.includes(':')) {
-                currentCutoffTime = cutoff.value;
-            } else {
-                currentCutoffTime = '19:00:00';
+        if (secondsLeft <= 0) {
+            if (submitBtn) submitBtn.disabled = true;
+            if (lockMsg) { lockMsg.style.display = 'block'; lockMsg.innerHTML = `🔒 已封盤 (賽日 ${raceDate} ${currentCutoffTime} 截止)`; }
+            const secondsUntilDeduct = getSecondsUntilCutoff(raceDate, currentAutoDeductTime);
+            if (secondsUntilDeduct <= 0 && raceDate === currentRaceDate && !isNaN(secondsUntilDeduct)) {
+                if (!window._autoDeductTriggered?.[raceDate]) {
+                    if (!window._autoDeductTriggered) window._autoDeductTriggered = {};
+                    window._autoDeductTriggered[raceDate] = true;
+                    autoDeductAfterCutoff();
+                }
             }
-
-            if (autoDeduct && autoDeduct.value && autoDeduct.value.includes(':')) {
-                currentAutoDeductTime = autoDeduct.value;
-            } else {
-                currentAutoDeductTime = '19:30:00';
+            if (!window._focusHorsesLoaded) {
+                window._focusHorsesLoaded = true;
+                loadFocusHorses();
             }
-            
-            updateTimeUI();
+        } else {
+            if (submitBtn) submitBtn.disabled = false;
+            if (lockMsg) lockMsg.style.display = 'none';
+            if (window._autoDeductTriggered?.[raceDate]) delete window._autoDeductTriggered[raceDate];
+            window._focusHorsesLoaded = false;
+            const card = document.getElementById('focusHorsesCard');
+            if (card) card.style.display = 'none';
         }
-    } catch (err) { 
-        console.error("載入時間設定失敗:", err);
     }
-}
 
-// ========== 更新時間 UI ==========
-function updateTimeUI() {
-    const cutoffInput = document.getElementById('cutoffTime');
-    if (cutoffInput) cutoffInput.value = currentCutoffTime;
-    
-    const autoDeductInput = document.getElementById('autoDeductTime');
-    if (autoDeductInput) autoDeductInput.value = currentAutoDeductTime;
-    
-    const statusDiv = document.getElementById('cutoffTimeStatus');
-    if (statusDiv) { 
-        statusDiv.innerHTML = `✅ 封盤時間: ${currentCutoffTime} <br> ✅ 自動扣款時間: ${currentAutoDeductTime}`; 
-        statusDiv.style.color = '#16a34a'; 
+    async function loadCutoffTime() {
+        try {
+            const { data, error } = await supabaseClient.from('system_settings').select('key, value').in('key', ['cutoff_time', 'auto_deduct_time']);
+            if (!error && data) {
+                const cutoff = data.find(d => d.key === 'cutoff_time');
+                const autoDeduct = data.find(d => d.key === 'auto_deduct_time');
+                currentCutoffTime = (cutoff && cutoff.value && cutoff.value.includes(':')) ? cutoff.value : '19:00:00';
+                currentAutoDeductTime = (autoDeduct && autoDeduct.value && autoDeduct.value.includes(':')) ? autoDeduct.value : '19:30:00';
+                updateTimeUI();
+            }
+        } catch (err) { console.error("載入時間設定失敗:", err); }
     }
-    updateCountdownDisplay();
-}
-    
-    // ========== 初始化倒數計時 ==========
+
+    function updateTimeUI() {
+        const cutoffInput = document.getElementById('cutoffTime');
+        if (cutoffInput) cutoffInput.value = currentCutoffTime;
+        const autoDeductInput = document.getElementById('autoDeductTime');
+        if (autoDeductInput) autoDeductInput.value = currentAutoDeductTime;
+        const statusDiv = document.getElementById('cutoffTimeStatus');
+        if (statusDiv) { statusDiv.innerHTML = `✅ 封盤時間: ${currentCutoffTime} <br> ✅ 自動扣款時間: ${currentAutoDeductTime}`; statusDiv.style.color = '#16a34a'; }
+        updateCountdownDisplay();
+    }
+
     function initCountdown() {
         if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
         syncServerTime().then(() => { updateCountdownDisplay(); });
         countdownInterval = setInterval(() => { updateCountdownDisplay(); }, 1000);
         setInterval(async () => { await syncServerTime(); }, 60000);
     }
-    
-    // ========== 外部 API 函數 ==========
+
     async function fetchHorsesFromAPI(raceDate, raceNo) {
         try {
             const url = `https://racing.stheadline.com/api/raceEntry?raceNo=${raceNo}&date=${raceDate}&rev=2`;
@@ -688,7 +508,7 @@ function updateTimeUI() {
             return [];
         } catch (error) { console.error("讀取馬匹資料失敗:", error); return []; }
     }
-    
+
     async function fetchRaceCount(raceDate) {
         for (let i = 1; i <= 11; i++) {
             try {
@@ -700,8 +520,7 @@ function updateTimeUI() {
         }
         return 11;
     }
-    
-    // ========== 計時器函數 ==========
+
     async function fetchServerHKTime() {
         try {
             const { data: timeData, error: timeError } = await supabaseClient.rpc('get_server_time');
@@ -710,272 +529,110 @@ function updateTimeUI() {
             throw new Error('無法從伺服器獲取時間');
         } catch (error) { return null; }
     }
-    
+
     async function syncServerTime() {
         const serverTime = await fetchServerHKTime();
         if (serverTime) { serverHKTime = serverTime; lastSyncTime = Date.now(); return true; }
         return false;
     }
-    
+
     function getHKTime() {
         if (serverHKTime) { const elapsed = Date.now() - lastSyncTime; return new Date(serverHKTime.getTime() + elapsed); }
         return new Date();
     }
 
     // ===== 封盤後自動扣款 =====
-async function autoDeductAfterCutoff() {
-    if (!currentRaceDate) return;
-
-    console.log("[扣款檢查] 準備檢查是否到達扣款時間...");
-
-    // ★★★ 終極防護：強制向伺服器重新同步一次時間，絕不用手機時間 ★★★
-    const syncSuccess = await syncServerTime(); 
-    if (!syncSuccess) {
-        console.log("[防守攔截] 無法取得伺服器時間，為安全起見拒絕扣款。");
-        return; // 如果同步失敗，直接中斷，唔好扣！
-    }
-
-    // 用最新嘅伺服器時間去計
-    const secondsUntilDeduct = getSecondsUntilCutoff(currentRaceDate, currentAutoDeductTime);
-    
-    // 如果時間未到（大於 0），或者時間解析錯誤（NaN / -1），直接中斷！
-    if (secondsUntilDeduct > 0 || isNaN(secondsUntilDeduct) || secondsUntilDeduct === -1) {
-        console.log(`[防守攔截] 尚未到達扣款時間 (${currentAutoDeductTime})，距離扣款仲有 ${secondsUntilDeduct} 秒。拒絕執行。`);
-        return; 
-    }
-
-    console.log(`[防護通過] 已到達扣款時間 (${currentAutoDeductTime})，檢查數據庫...`);
-
-    // 檢查該賽日是否已經執行過自動扣款
-    const { data: existingAutoDeduct } = await supabaseClient
-        .from('bets')
-        .select('id')
-        .eq('race_date', currentRaceDate)
-        .eq('race_no', 0)
-        .eq('flexible_data->>auto_deduct', 'true')
-        .limit(1);
-
-    if (existingAutoDeduct && existingAutoDeduct.length > 0) {
-        console.log(`[autoDeductAfterCutoff] ${currentRaceDate} 已執行過自動扣款，跳過`);
-        return;
-    }
-
-    // ... 下面保留你原本嘅 try { ... } catch 扣款邏輯 ...
-    try {
-        const { data: allParticipants, error: pErr } = await supabaseClient
-            .from('participants')
-            .select('name');
-        if (pErr) throw pErr;
-
-        const participantNames = allParticipants.map(p => p.name);
-
-        const { data: bets, error: bErr } = await supabaseClient
-            .from('bets')
-            .select('participant')
-            .eq('race_date', currentRaceDate);
-        if (bErr) throw bErr;
-
-        const existingParticipants = new Set(bets.map(b => b.participant));
-        const noBetParticipants = participantNames.filter(name => !existingParticipants.has(name));
-
-        if (noBetParticipants.length === 0) {
-            console.log(`[autoDeductAfterCutoff] ${currentRaceDate} 所有參賽者皆有投注，無需扣款`);
-            return;
-        }
-
-        for (const participant of noBetParticipants) {
-            const autoDeductData = {
-                participant: participant,
-                race_date: currentRaceDate,
-                race_no: 0,
-                banker: null,
-                legs: null,
-                payout: 0, // 確保係 0
-                reason: `自動扣款 (${currentRaceDate} 未投注)`,
-                flexible_data: {
-                    auto_deduct: true,
+    async function autoDeductAfterCutoff() {
+        if (!currentRaceDate) return;
+        const syncSuccess = await syncServerTime();
+        if (!syncSuccess) return;
+        const secondsUntilDeduct = getSecondsUntilCutoff(currentRaceDate, currentAutoDeductTime);
+        if (secondsUntilDeduct > 0 || isNaN(secondsUntilDeduct) || secondsUntilDeduct === -1) return;
+        const { data: existingAutoDeduct } = await supabaseClient.from('bets').select('id').eq('race_date', currentRaceDate).eq('race_no', 0).filter('flexible_data->>auto_deduct', 'eq', 'true').limit(1);
+        if (existingAutoDeduct && existingAutoDeduct.length > 0) return;
+        try {
+            const { data: allParticipants, error: pErr } = await supabaseClient.from('participants').select('name');
+            if (pErr) throw pErr;
+            const participantNames = allParticipants.map(p => p.name);
+            const { data: bets, error: bErr } = await supabaseClient.from('bets').select('participant').eq('race_date', currentRaceDate);
+            if (bErr) throw bErr;
+            const existingParticipants = new Set(bets.map(b => b.participant));
+            const noBetParticipants = participantNames.filter(name => !existingParticipants.has(name));
+            if (noBetParticipants.length === 0) return;
+            for (const participant of noBetParticipants) {
+                const autoDeductData = {
+                    participant: participant, race_date: currentRaceDate, race_no: 0, banker: null, legs: null, payout: 0,
+                    reason: `自動扣款 (${currentRaceDate} 未投注)`,
+                    flexible_data: { auto_deduct: true, amount: 120, message: `未在 ${currentRaceDate} 投注，自動扣除 $120` },
                     amount: 120,
-                    message: `未在 ${currentRaceDate} 投注，自動扣除 $120`,
-                },
-                amount: 120,
-            };
-            await supabaseClient.from('bets').insert([autoDeductData]);
-        }
-
-        console.log(`[成功] 已對 ${noBetParticipants.length} 位參賽者自動扣款 $120`);
-
-        loadMonthlyRanking();
-        if (document.getElementById('stats-page').classList.contains('active-page')) {
-            loadStatsForCurrentUser();
-        }
-    } catch (err) {
-        console.error('[autoDeductAfterCutoff] 錯誤:', err);
-    }
-}
-    
-// ===== 更新倒數計時顯示 =====
-function updateCountdownDisplay() {
-    const raceDate = document.getElementById('inputRaceDate')?.value;
-    const countdownEl = document.getElementById('countdownDisplay');
-    const submitBtn = document.getElementById('submitBtn');
-    const lockMsg = document.getElementById('inputLockMsg');
-    
-    if (!raceDate) { 
-        if (countdownEl) countdownEl.innerHTML = '請選擇賽日'; 
-        return; 
-    }
-    
-    // 1. 計算封盤時間
-    const secondsLeft = getSecondsUntilCutoff(raceDate, currentCutoffTime);
-    
-    if (countdownEl) {
-        countdownEl.innerHTML = formatCountdown(secondsLeft);
-        if (secondsLeft <= 60 && secondsLeft > 0) { 
-            countdownEl.style.color = '#ef4444'; 
-            countdownEl.style.fontWeight = 'bold'; 
-        } else { 
-            countdownEl.style.color = ''; 
-            countdownEl.style.fontWeight = ''; 
-        }
-    }
-    
-    if (secondsLeft <= 0) {
-        if (submitBtn) submitBtn.disabled = true;
-        if (lockMsg) { 
-            lockMsg.style.display = 'block'; 
-            lockMsg.innerHTML = `🔒 已封盤 (賽日 ${raceDate} ${currentCutoffTime} 截止)`; 
-        }
-
-        // ★★★ 判斷自動扣款時間 ★★★
-        const secondsUntilDeduct = getSecondsUntilCutoff(raceDate, currentAutoDeductTime);
-        
-        // 必須：已過扣款時間 + 當前選中賽日 == 目標賽日
-        if (secondsUntilDeduct <= 0 && raceDate === currentRaceDate && !isNaN(secondsUntilDeduct)) {
-            if (!window._autoDeductTriggered?.[raceDate]) {
-                if (!window._autoDeductTriggered) window._autoDeductTriggered = {};
-                window._autoDeductTriggered[raceDate] = true;
-                
-                console.log(`[觸發] 到達自動扣款時間 (${currentAutoDeductTime})，執行扣款...`);
-                autoDeductAfterCutoff();
+                };
+                await supabaseClient.from('bets').insert([autoDeductData]);
             }
-        }
-
-        // 載入重心馬
-        if (!window._focusHorsesLoaded) {
-            window._focusHorsesLoaded = true;
-            loadFocusHorses();
-        }
-
-    } else {
-        // 未封盤
-        if (submitBtn) submitBtn.disabled = false;
-        if (lockMsg) lockMsg.style.display = 'none';
-        
-        // 清除觸發標記
-        if (window._autoDeductTriggered?.[raceDate]) {
-            delete window._autoDeductTriggered[raceDate];
-        }
-        
-        window._focusHorsesLoaded = false;
-        const card = document.getElementById('focusHorsesCard');
-        if (card) card.style.display = 'none';
+            loadMonthlyRanking();
+            if (document.getElementById('stats-page').classList.contains('active-page')) loadStatsForCurrentUser();
+        } catch (err) { console.error('[autoDeductAfterCutoff] 錯誤:', err); }
     }
-}
-    
-    // ============================================================
-    // PIN 碼登入系統
-    // ============================================================
-    
+
+    // ========== PIN 碼登入系統 ==========
     async function loadLoginParticipants() {
         const { data, error } = await supabaseClient.from('participants').select('name').order('name');
         if (error) return;
         const select = document.getElementById('loginParticipantSelect');
         if (select) select.innerHTML = '<option value="">-- 請選擇 --</option>' + data.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
     }
-    
+
     async function verifyPin(participantName, pin) {
         const { data, error } = await supabaseClient.from('participants').select('pin').eq('name', participantName).single();
         if (error || !data) return { success: false, message: '找不到參賽者' };
         if (data.pin === pin) return { success: true, message: '驗證成功' };
         return { success: false, message: 'PIN 碼錯誤' };
     }
-    
+
     async function handleLogin() {
-    const participant = document.getElementById('loginParticipantSelect').value;
-    const pin = document.getElementById('loginPinInput').value.trim();
-    const errorDiv = document.getElementById('loginError');
-    const statusDiv = document.getElementById('loginStatus');
-    
-    if (errorDiv) { errorDiv.style.display = 'none'; errorDiv.textContent = ''; }
-    
-    if (!participant) { 
-        if (errorDiv) { errorDiv.textContent = '請選擇您的名稱'; errorDiv.style.display = 'block'; }
-        return; 
-    }
-    if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) { 
-        if (errorDiv) { errorDiv.textContent = '請輸入 4 位數字 PIN 碼'; errorDiv.style.display = 'block'; }
-        return; 
-    }
-
-    // 1. 驗證 PIN 碼
-    const result = await verifyPin(participant, pin);
-    
-    if (result.success) {
-        // 2. ★★★ 檢查審核狀態 ★★★
-        const { data: pData, error: pError } = await supabaseClient
-            .from('participants')
-            .select('is_approved')
-            .eq('name', participant)
-            .single();
-
-        // 如果資料庫中明確標記為 false (未通過)
-        if (pData && pData.is_approved === false) {
-            if (errorDiv) {
-                errorDiv.innerHTML = '⏳ 您的報名正在審核中。<br>請確保已將付款截圖發送給管理員，待管理員確認後即可登入。';
-                errorDiv.style.display = 'block';
+        const participant = document.getElementById('loginParticipantSelect').value;
+        const pin = document.getElementById('loginPinInput').value.trim();
+        const errorDiv = document.getElementById('loginError');
+        const statusDiv = document.getElementById('loginStatus');
+        if (errorDiv) { errorDiv.style.display = 'none'; errorDiv.textContent = ''; }
+        if (!participant) { if (errorDiv) { errorDiv.textContent = '請選擇您的名稱'; errorDiv.style.display = 'block'; } return; }
+        if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) { if (errorDiv) { errorDiv.textContent = '請輸入 4 位數字 PIN 碼'; errorDiv.style.display = 'block'; } return; }
+        const result = await verifyPin(participant, pin);
+        if (result.success) {
+            const { data: pData } = await supabaseClient.from('participants').select('is_approved, is_eliminated, eliminated_period').eq('name', participant).single();
+            if (pData && pData.is_approved === false) {
+                if (errorDiv) { errorDiv.innerHTML = '⏳ 您的報名正在審核中。<br>請確保已將付款截圖發送給管理員，待管理員確認後即可登入。'; errorDiv.style.display = 'block'; }
+                return;
             }
-            return; // 攔截登入
+            if (pData && pData.is_eliminated === true) {
+                if (errorDiv) { errorDiv.innerHTML = `❌ 您已於第 ${pData.eliminated_period || '?'} 期被淘汰，無法繼續參與。<br>如有疑問請聯絡管理員。`; errorDiv.style.display = 'block'; }
+                return;
+            }
+            loggedInUser = participant;
+            loginExpiry = Date.now() + LOGIN_DURATION;
+            sessionStorage.setItem('loggedInUser', participant);
+            sessionStorage.setItem('loginExpiry', loginExpiry.toString());
+            document.getElementById('pinLoginArea').style.display = 'none';
+            document.getElementById('betContentArea').style.display = 'block';
+            document.getElementById('loggedInUserDisplay').textContent = participant;
+            document.getElementById('loginTimeDisplay').textContent = `(有效期至 ${new Date(loginExpiry).toLocaleTimeString()})`;
+            const today = new Date().toISOString().slice(0, 10);
+            const { data: raceData } = await supabaseClient.from('race_days').select('race_date').gte('race_date', today).order('race_date', { ascending: true }).limit(1);
+            if (raceData && raceData.length > 0) {
+                document.getElementById('nextRaceDateDisplay').textContent = raceData[0].race_date;
+                document.getElementById('inputRaceDate').value = raceData[0].race_date;
+            }
+            await initHorseSelects();
+            await loadMyBets();
+            updateCountdownDisplay();
+            if (statusDiv) { statusDiv.innerHTML = '✅ 登入成功！'; statusDiv.style.color = '#16a34a'; }
+            document.getElementById('loginPinInput').value = '';
+        } else {
+            if (errorDiv) { errorDiv.textContent = result.message; errorDiv.style.display = 'block'; }
+            document.getElementById('loginPinInput').value = '';
+            document.getElementById('loginPinInput').focus();
         }
-
-        // 3. 登入成功邏輯
-        loggedInUser = participant; 
-        loginExpiry = Date.now() + LOGIN_DURATION;
-        sessionStorage.setItem('loggedInUser', participant);
-        sessionStorage.setItem('loginExpiry', loginExpiry.toString());
-        
-        document.getElementById('pinLoginArea').style.display = 'none';
-        document.getElementById('betContentArea').style.display = 'block';
-        document.getElementById('loggedInUserDisplay').textContent = participant;
-        document.getElementById('loginTimeDisplay').textContent = `(有效期至 ${new Date(loginExpiry).toLocaleTimeString()})`;
-        
-        const today = new Date().toISOString().slice(0, 10);
-        const { data: raceData } = await supabaseClient.from('race_days').select('race_date').gte('race_date', today).order('race_date', { ascending: true }).limit(1);
-        if (raceData && raceData.length > 0) {
-            document.getElementById('nextRaceDateDisplay').textContent = raceData[0].race_date;
-            document.getElementById('inputRaceDate').value = raceData[0].race_date;
-        }
-        
-        await initHorseSelects();
-        await loadMyBets();
-        updateCountdownDisplay();
-        
-        if (statusDiv) {
-            statusDiv.innerHTML = '✅ 登入成功！'; 
-            statusDiv.style.color = '#16a34a';
-        }
-        document.getElementById('loginPinInput').value = '';
-        
-    } else {
-        // PIN 碼錯誤
-        if (errorDiv) {
-            errorDiv.textContent = result.message; 
-            errorDiv.style.display = 'block';
-        }
-        document.getElementById('loginPinInput').value = '';
-        document.getElementById('loginPinInput').focus();
     }
-}
-    
+
     function handleLogout() {
         loggedInUser = null; loginExpiry = null;
         sessionStorage.removeItem('loggedInUser'); sessionStorage.removeItem('loginExpiry');
@@ -987,7 +644,7 @@ function updateCountdownDisplay() {
         document.getElementById('loginParticipantSelect').value = '';
         resetEditMode();
     }
-    
+
     async function checkLoginStatus() {
         const savedUser = sessionStorage.getItem('loggedInUser');
         const savedExpiry = sessionStorage.getItem('loginExpiry');
@@ -1017,10 +674,7 @@ function updateCountdownDisplay() {
         return false;
     }
 
-    // ============================================================
-    // 參賽者自行修改 PIN 碼
-    // ============================================================
-    
+    // ========== 修改 PIN 碼 ==========
     function openChangePinModal() {
         if (!loggedInUser) { alert("請先登入"); return; }
         document.getElementById('currentPinInput').value = '';
@@ -1032,11 +686,9 @@ function updateCountdownDisplay() {
         document.getElementById('changePinModal').style.display = 'flex';
         setTimeout(() => document.getElementById('currentPinInput').focus(), 100);
     }
-    
-    function closeChangePinModal() {
-        document.getElementById('changePinModal').style.display = 'none';
-    }
-    
+
+    function closeChangePinModal() { document.getElementById('changePinModal').style.display = 'none'; }
+
     async function submitChangePin() {
         const currentPin = document.getElementById('currentPinInput').value.trim();
         const newPin = document.getElementById('newPinInputChange').value.trim();
@@ -1061,7 +713,7 @@ function updateCountdownDisplay() {
             errorDiv.style.display = 'block';
         }
     }
-    
+
     function bindChangePinEvents() {
         const changePinBtn = document.getElementById('changePinBtn');
         const submitBtn = document.getElementById('changePinSubmitBtn');
@@ -1074,15 +726,9 @@ function updateCountdownDisplay() {
             if (input) { input.removeEventListener('keypress', handleEnterKey); input.addEventListener('keypress', handleEnterKey); }
         });
     }
-    
-    function handleEnterKey(e) {
-        if (e.key === 'Enter') submitChangePin();
-    }
-    
-    // ============================================================
-    // 我的投注管理
-    // ============================================================
-    
+    function handleEnterKey(e) { if (e.key === 'Enter') submitChangePin(); }
+
+    // ========== 我的投注管理 ==========
     async function loadMyBets() {
         if (!loggedInUser) { document.getElementById('myBetsList').innerHTML = '<div class="info-note">請先登入</div>'; return; }
         const raceDate = document.getElementById('inputRaceDate').value;
@@ -1146,7 +792,7 @@ function updateCountdownDisplay() {
         html += `</div>`;
         document.getElementById('myBetsList').innerHTML = html;
     }
-    
+
     async function deleteMyBet(betId) {
         if (!confirm("確定要刪除這筆投注嗎？刪除後可重新投注。")) return;
         const { error } = await supabaseClient.from('bets').delete().eq('id', betId).eq('participant', loggedInUser);
@@ -1154,7 +800,7 @@ function updateCountdownDisplay() {
         alert("✅ 投注已刪除，可重新投注");
         loadMyBets(); loadRankingChart(); loadUserBets(); loadMonthlyRanking();
     }
-    
+
     async function editMyBet(betId) {
         const { data, error } = await supabaseClient.from('bets').select('*').eq('id', betId).eq('participant', loggedInUser).single();
         if (error) { alert("載入投注資料失敗: " + error.message); return; }
@@ -1172,6 +818,7 @@ function updateCountdownDisplay() {
         if (fd.comboType === 'banker') { document.querySelector('input[name="comboType"][value="banker"]').checked = true; document.getElementById('bankerSelectDiv').style.display = 'block'; updateBankerSelect(); if (fd.banker) document.getElementById('bankerHorseSelect').value = fd.banker; }
         else { document.querySelector('input[name="comboType"][value="all"]').checked = true; document.getElementById('bankerSelectDiv').style.display = 'none'; }
         document.getElementById('betReason').value = data.reason || '';
+        document.getElementById('betReason').dispatchEvent(new Event('input'));
         updateMultiplierDisplay(); validateTotalUnits();
         window.editingBetId = betId;
         const submitBtn = document.getElementById('submitBtn');
@@ -1182,7 +829,7 @@ function updateCountdownDisplay() {
         if (msg) msg.innerHTML = `<span style="color: #f59e0b;">✏️ 正在編輯第 ${data.race_no} 場投注</span>`;
         document.getElementById('betForm').scrollIntoView({ behavior: 'smooth' });
     }
-    
+
     function resetEditMode() {
         const submitBtn = document.getElementById('submitBtn');
         if (submitBtn) { submitBtn.textContent = '確認投注 (總額 $120)'; submitBtn.dataset.mode = ''; submitBtn.style.background = ''; }
@@ -1193,7 +840,7 @@ function updateCountdownDisplay() {
         if (msg) msg.innerHTML = '';
         resetBetForm();
     }
-    
+
     function resetBetForm() {
         ['winUnits', 'placeUnits', 'quinellaUnits', 'quinellaPlaceUnits'].forEach(id => { const el = document.getElementById(id); if (el) el.value = 0; });
         ['horse1', 'horse2', 'horse3'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
@@ -1204,12 +851,13 @@ function updateCountdownDisplay() {
         const qpg = document.getElementById('quinellaPlaceGroup'); if (qpg) qpg.style.display = 'none';
         const warning = document.getElementById('horsesCountWarning'); if (warning) warning.innerText = '';
         const reason = document.getElementById('betReason'); if (reason) reason.value = '';
+        const charCount = document.getElementById('reasonCharCount');
+        if (charCount) { charCount.textContent = '已輸入 0 字'; charCount.style.color = ''; }
         const allRadio = document.querySelector('input[name="comboType"][value="all"]'); if (allRadio) allRadio.checked = true;
         const bankerDiv = document.getElementById('bankerSelectDiv'); if (bankerDiv) bankerDiv.style.display = 'none';
         validateTotalUnits();
     }
-    
-    // ========== 投注相關函數 ==========
+
     async function initHorseSelects() {
         if (!currentRaceDate) return;
         const raceNo = parseInt(document.getElementById('inputRaceNo').value);
@@ -1219,7 +867,7 @@ function updateCountdownDisplay() {
         const opts = '<option value="">-- 請選擇 --</option>' + sortedHorses.map(h => `<option value="${h.horseNo}">${h.horseNo}號 - ${h.horseName}</option>`).join('');
         ['horse1', 'horse2', 'horse3', 'bankerHorseSelect'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
     }
-    
+
     function getSelectedHorses() {
         let horses = [];
         let h1 = document.getElementById('horse1').value;
@@ -1230,7 +878,7 @@ function updateCountdownDisplay() {
         if (h3) horses.push(parseInt(h3));
         return [...new Set(horses)];
     }
-    
+
     function updateBankerSelect() {
         const horses = getSelectedHorses();
         const bankerSelect = document.getElementById('bankerHorseSelect');
@@ -1240,7 +888,7 @@ function updateCountdownDisplay() {
         if (currentVal && horses.includes(parseInt(currentVal))) bankerSelect.value = currentVal;
         else bankerSelect.value = '';
     }
-    
+
     function getComboMultiplier() {
         const horses = getSelectedHorses();
         const count = horses.length;
@@ -1251,7 +899,7 @@ function updateCountdownDisplay() {
         else if (comboType === 'banker' && bankerVal && horses.includes(bankerVal)) return count - 1;
         return 0;
     }
-    
+
     function updateMultiplierDisplay() {
         const multiplier = getComboMultiplier();
         const displayText = multiplier > 0 ? `組合倍數: ${multiplier} 倍 (輸入1組 = ${multiplier}注)` : '組合倍數: -';
@@ -1259,7 +907,7 @@ function updateCountdownDisplay() {
         document.getElementById('quinellaPlaceMultiplier').innerText = displayText;
         validateTotalUnits();
     }
-    
+
     function calculateActualTotalUnits() {
         const horses = getSelectedHorses();
         const horseCount = horses.length;
@@ -1278,7 +926,7 @@ function updateCountdownDisplay() {
         let quinellaPlaceActual = quinellaPlaceGroups * multiplier;
         return winActual + placeActual + quinellaActual + quinellaPlaceActual;
     }
-    
+
     function validateTotalUnits() {
         const total = calculateActualTotalUnits();
         const errorSpan = document.getElementById('totalUnitsError');
@@ -1292,7 +940,7 @@ function updateCountdownDisplay() {
             return false;
         } else { errorSpan.innerText = ''; return true; }
     }
-    
+
     function bindBetFormEvents() {
         const horseSelects = ['horse1', 'horse2', 'horse3'];
         horseSelects.forEach(id => {
@@ -1321,9 +969,19 @@ function updateCountdownDisplay() {
         ['winUnits', 'placeUnits', 'quinellaUnits', 'quinellaPlaceUnits'].forEach(id => {
             document.getElementById(id).addEventListener('input', validateTotalUnits);
         });
+        // 即時字數顯示
+        const reasonInput = document.getElementById('betReason');
+        const charCount = document.getElementById('reasonCharCount');
+        if (reasonInput && charCount) {
+            reasonInput.addEventListener('input', () => {
+                const len = reasonInput.value.trim().length;
+                charCount.textContent = `已輸入 ${len} 字${len < REASON_MIN_LEN ? `（尚差 ${REASON_MIN_LEN - len} 字）` : ' ✅'}`;
+                charCount.style.color = len < REASON_MIN_LEN ? '#b91c1c' : '#16a34a';
+            });
+        }
     }
-    
-    // ========== 載入賽日相關下拉選單 ==========
+
+    // ========== 載入賽日下拉選單 ==========
     async function loadRaceDaysForResult() {
         const { data, error } = await supabaseClient.from('race_days').select('race_date').order('race_date', { ascending: true });
         if (error) return;
@@ -1336,7 +994,7 @@ function updateCountdownDisplay() {
         select.innerHTML = data.map(d => `<option value="${d.race_date}">${d.race_date}</option>`).join('');
         if (nextRace) select.value = nextRace;
     }
-    
+
     async function loadRaceDaysForSettle() {
         const { data, error } = await supabaseClient.from('race_days').select('race_date').order('race_date', { ascending: false });
         if (error) return;
@@ -1344,7 +1002,7 @@ function updateCountdownDisplay() {
         if (select) select.innerHTML = '<option value="">-- 請選擇 --</option>' + data.map(d => `<option value="${d.race_date}">${d.race_date}</option>`).join('');
         await loadRaceDaysForAutoSettle();
     }
-    
+
     async function loadRaceDaysForDetail() {
         const { data, error } = await supabaseClient.from('race_days').select('race_date').order('race_date', { ascending: true });
         if (error) return;
@@ -1357,91 +1015,60 @@ function updateCountdownDisplay() {
         select.innerHTML = '<option value="all">全部賽日</option>' + data.map(d => `<option value="${d.race_date}">${d.race_date}</option>`).join('');
         if (nextRace) select.value = nextRace;
     }
-    
+
     async function loadParticipants() {
-    const { data, error } = await supabaseClient.from('participants').select('*').order('name');
-    if (!error) participants = data || [];
-    
-    // 更新下拉選單 (統計、詳情、登入)
-    const opt = participants.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
-    
-    const statsSelect = document.getElementById('statsUserSelect');
-    if (statsSelect) statsSelect.innerHTML = '<option value="">-- 請選擇 --</option>' + opt;
-    
-    const detailSelect = document.getElementById('detailUserSelect');
-    if (detailSelect) detailSelect.innerHTML = '<option value="all">全部參賽者</option>' + opt;
-    
-    const loginSelect = document.getElementById('loginParticipantSelect');
-    if (loginSelect) loginSelect.innerHTML = '<option value="">-- 請選擇 --</option>' + opt;
-
-    // 更新管理頁的人員列表 (加入審核狀態與按鈕)
-    const listContainer = document.getElementById('participantList');
-    if (listContainer) {
-        listContainer.innerHTML = participants.map(p => {
-            // 兼容舊資料：如果 is_approved 不是 false，都當作已通過
-            const isApproved = p.is_approved !== false; 
-            
-            const statusBadge = isApproved 
-                ? `<span style="color:#16a34a; font-size:0.75rem; margin-left:4px;">(已通過)</span>`
-                : `<span style="color:#b91c1c; font-size:0.75rem; font-weight:bold; margin-left:4px;">(待審核)</span>`;
-            
-            const approveBtn = isApproved 
-                ? '' 
-                : `<button onclick="approveParticipant(${p.id}, '${p.name}')" style="background:#16a34a; color:white; border:none; padding:2px 6px; font-size:0.7rem; width:auto; border-radius:4px; margin-left:6px; cursor:pointer;">✅ 通過</button>`;
-
-            // 刪除按鈕
-            const deleteBtn = `<b onclick="deleteParticipant(${p.id})" style="cursor:pointer; color:#ef4444; margin-left:8px; font-size:1rem;">✖</b>`;
-
-            return `<span class="badge" style="display:inline-flex; align-items:center; padding: 6px 10px; margin-bottom: 6px; border-radius: 8px; background: #f1f5f9;">
-                ${p.name} ${statusBadge} ${approveBtn} ${deleteBtn}
-            </span>`;
-        }).join(' ');
+        const { data, error } = await supabaseClient.from('participants').select('*').order('name');
+        if (!error) participants = data || [];
+        const opt = participants.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+        const statsSelect = document.getElementById('statsUserSelect');
+        if (statsSelect) statsSelect.innerHTML = '<option value="">-- 請選擇 --</option>' + opt;
+        const detailSelect = document.getElementById('detailUserSelect');
+        if (detailSelect) detailSelect.innerHTML = '<option value="all">全部參賽者</option>' + opt;
+        const loginSelect = document.getElementById('loginParticipantSelect');
+        if (loginSelect) loginSelect.innerHTML = '<option value="">-- 請選擇 --</option>' + opt;
+        const listContainer = document.getElementById('participantList');
+        if (listContainer) {
+            listContainer.innerHTML = participants.map(p => {
+                const isApproved = p.is_approved !== false;
+                const isEliminated = p.is_eliminated === true;
+                const statusBadge = isApproved ? `<span style="color:#16a34a; font-size:0.75rem; margin-left:4px;">(已通過)</span>` : `<span style="color:#b91c1c; font-size:0.75rem; font-weight:bold; margin-left:4px;">(待審核)</span>`;
+                const elimBadge = isEliminated ? `<span style="color:#b91c1c; font-size:0.7rem; font-weight:bold; margin-left:4px;">[已淘汰·第${p.eliminated_period || '?'}期]</span>` : '';
+                const approveBtn = isApproved ? '' : `<button onclick="approveParticipant(${p.id}, '${p.name}')" style="background:#16a34a; color:white; border:none; padding:2px 6px; font-size:0.7rem; width:auto; border-radius:4px; margin-left:6px; cursor:pointer;">✅ 通過</button>`;
+                const deleteBtn = `<b onclick="deleteParticipant(${p.id})" style="cursor:pointer; color:#ef4444; margin-left:8px; font-size:1rem;">✖</b>`;
+                return `<span class="badge" style="display:inline-flex; align-items:center; padding: 6px 10px; margin-bottom: 6px; border-radius: 8px; background: #f1f5f9;">${p.name} ${statusBadge} ${elimBadge} ${approveBtn} ${deleteBtn}</span>`;
+            }).join(' ');
+        }
     }
-}
 
-// ===== 管理員一鍵批核通過 =====
-window.approveParticipant = async (id, name) => {
-    if (!confirm(`確定要通過「${name}」的報名審核嗎？`)) return;
-    
-    const { error } = await supabaseClient
-        .from('participants')
-        .update({ is_approved: true })
-        .eq('id', id);
-        
-    if (error) {
-        alert("審核失敗: " + error.message);
-    } else {
-        alert(`✅ 已成功通過 ${name} 的報名！佢現在可以使用 PIN 碼登入了。`);
-        await loadParticipants(); // 重新載入名單刷新畫面
-    }
-};
-    
+    window.approveParticipant = async (id, name) => {
+        if (!confirm(`確定要通過「${name}」的報名審核嗎？`)) return;
+        const { error } = await supabaseClient.from('participants').update({ is_approved: true }).eq('id', id);
+        if (error) alert("審核失敗: " + error.message);
+        else { alert(`✅ 已成功通過 ${name} 的報名！佢現在可以使用 PIN 碼登入了。`); await loadParticipants(); }
+    };
+
     async function loadRaceDays() {
-        console.log('[loadRaceDays] 開始');
         const { data, error } = await supabaseClient.from('race_days').select('*').order('race_date', { ascending: true });
         if (!error) raceDays = data || [];
-        console.log('[loadRaceDays] raceDays 數量:', raceDays.length);
         const today = new Date().toISOString().slice(0,10);
         const nextRace = raceDays.find(d => d.race_date >= today) || raceDays[0];
         currentRaceDate = nextRace ? nextRace.race_date : null;
-        console.log('[loadRaceDays] currentRaceDate:', currentRaceDate);
         if (currentRaceDate) document.getElementById('inputRaceDate').value = currentRaceDate;
         document.getElementById('raceDayList').innerHTML = raceDays.map(d => `<span class="badge">${d.race_date} <b onclick="deleteRaceDay(${d.id})" style="cursor:pointer;color:red;">✖</b></span>`).join(' ');
         await loadRaceDaysForResult(); await loadRaceDaysForSettle(); await loadRaceDaysForDetail(); await initRaceNoSelects();
-        console.log('[loadRaceDays] initRaceNoSelects 完成');
         updateCountdownDisplay();
         await loadFocusHorses();
+        // 更新賽期分組提示
+        const periods = groupRaceDays(raceDays);
+        const info = periods.map(p => `第 ${p.periodNo} 期：${p.dates[0]} ~ ${p.dates[p.dates.length - 1]}（${p.dates.length} 日）`).join('；');
+        const pInfo = document.getElementById('periodInfo');
+        if (pInfo) pInfo.innerHTML = `📅 賽期分組（每 8 日一期）：${info || '未有賽日'}`;
+        await checkAndEliminate();
     }
-    
+
     async function initRaceNoSelects() {
-        console.log('[initRaceNoSelects] 被呼叫');
-        console.log('[initRaceNoSelects] currentRaceDate:', currentRaceDate);
-        if (!currentRaceDate) {
-          console.log('[initRaceNoSelects] currentRaceDate 為空，直接 return');
-          return;
-        }
+        if (!currentRaceDate) return;
         const raceCount = await fetchRaceCount(currentRaceDate);
-        console.log('[initRaceNoSelects] raceCount:', raceCount);
         const opts = Array.from({length: raceCount}, (_,i) => `<option value="${i+1}">第 ${i+1} 場</option>`).join('');
         const rankButtonsContainer = document.getElementById('rankRaceButtons');
         if (rankButtonsContainer) {
@@ -1466,114 +1093,62 @@ window.approveParticipant = async (id, name) => {
         if (detailSelect) detailSelect.value = 'all';
     }
 
-// ===== 是日重心馬 =====
-async function loadFocusHorses() {
-  const card = document.getElementById('focusHorsesCard');
-  const content = document.getElementById('focusHorsesContent');
-  if (!card || !content) return;
-
-  if (!currentRaceDate) {
-    card.style.display = 'none';
-    return;
-  }
-
-  // 檢查是否已封盤
-  const secondsLeft = getSecondsUntilCutoff(currentRaceDate, currentCutoffTime);
-  if (secondsLeft > 0) {
-    card.style.display = 'none';
-    return;
-  }
-
-  // 載入該賽日所有投注紀錄
-  const { data: bets, error } = await supabaseClient
-    .from('bets')
-    .select('race_no, flexible_data, banker, legs')
-    .eq('race_date', currentRaceDate);
-
-  if (error || !bets || bets.length === 0) {
-    card.style.display = 'none';
-    return;
-  }
-
-  // 統計每匹馬（以「場次-馬號」為 key）被選擇嘅次數
-  const horseStats = {};
-
-  bets.forEach(b => {
-    let horses = [];
-    const raceNo = b.race_no;
-
-    if (b.flexible_data) {
-      const fd = b.flexible_data;
-      const horsesStr = fd.horses;
-      if (horsesStr) {
-        horses = horsesStr.split(',').map(s => s.trim()).filter(s => s).map(Number);
-      }
-    } else if (b.banker && b.banker !== '') {
-      horses.push(parseInt(b.banker));
-      if (b.legs) {
-        b.legs.split(',').forEach(l => horses.push(parseInt(l.trim())));
-      }
+    // ===== 是日重心馬 =====
+    async function loadFocusHorses() {
+        const card = document.getElementById('focusHorsesCard');
+        const content = document.getElementById('focusHorsesContent');
+        if (!card || !content) return;
+        if (!currentRaceDate) { card.style.display = 'none'; return; }
+        const secondsLeft = getSecondsUntilCutoff(currentRaceDate, currentCutoffTime);
+        if (secondsLeft > 0) { card.style.display = 'none'; return; }
+        const { data: bets, error } = await supabaseClient.from('bets').select('race_no, flexible_data, banker, legs').eq('race_date', currentRaceDate);
+        if (error || !bets || bets.length === 0) { card.style.display = 'none'; return; }
+        const horseStats = {};
+        bets.forEach(b => {
+            let horses = [];
+            const raceNo = b.race_no;
+            if (b.flexible_data) {
+                const fd = b.flexible_data;
+                const horsesStr = fd.horses;
+                if (horsesStr) horses = horsesStr.split(',').map(s => s.trim()).filter(s => s).map(Number);
+            } else if (b.banker && b.banker !== '') {
+                horses.push(parseInt(b.banker));
+                if (b.legs) b.legs.split(',').forEach(l => horses.push(parseInt(l.trim())));
+            }
+            const uniqueHorses = [...new Set(horses)];
+            uniqueHorses.forEach(h => {
+                if (!isNaN(h) && raceNo > 0) {
+                    const key = `${raceNo}-${h}`;
+                    if (!horseStats[key]) horseStats[key] = { raceNo, horseNo: h, count: 0 };
+                    horseStats[key].count += 1;
+                }
+            });
+        });
+        const sorted = Object.values(horseStats).sort((a, b) => {
+            if (b.count !== a.count) return b.count - a.count;
+            if (a.raceNo !== b.raceNo) return a.raceNo - b.raceNo;
+            return a.horseNo - b.horseNo;
+        }).slice(0, 3);
+        if (sorted.length === 0) { card.style.display = 'none'; return; }
+        const horseNames = {};
+        for (const item of sorted) {
+            const horses = await fetchHorsesFromAPI(currentRaceDate, item.raceNo);
+            const horse = horses.find(h => h.horseNo === item.horseNo);
+            horseNames[`${item.raceNo}-${item.horseNo}`] = horse ? horse.horseName : `馬匹 ${item.horseNo}`;
+        }
+        card.style.display = 'block';
+        const medals = ['🥇', '🥈', '🥉'];
+        const colors = ['#fef3c7', '#e2e8f0', '#fed7aa'];
+        const textColors = ['#92400e', '#475569', '#9a3412'];
+        let html = '<div style="display: flex; gap: 12px; flex-wrap: wrap;">';
+        sorted.forEach((item, idx) => {
+            const horseName = horseNames[`${item.raceNo}-${item.horseNo}`] || `馬匹 ${item.horseNo}`;
+            html += `<div style="flex: 1; min-width: 120px; background: ${colors[idx]}; padding: 14px 12px; border-radius: 16px; text-align: center;"><div style="font-size: 1.5rem;">${medals[idx]}</div><div style="font-size: 0.85rem; color: #64748b; margin-bottom: 4px;">第 ${item.raceNo} 場</div><div style="font-size: 1.3rem; font-weight: bold; color: ${textColors[idx]};">${item.horseNo} 號</div><div style="font-size: 0.8rem; color: ${textColors[idx]}; margin-top: 4px; font-weight: 500;">${horseName}</div><div style="font-size: 0.7rem; color: #64748b; margin-top: 6px; background: rgba(255,255,255,0.6); padding: 3px 6px; border-radius: 8px; display: inline-block;">${item.count} 人選擇</div></div>`;
+        });
+        html += '</div>';
+        content.innerHTML = html;
     }
 
-    const uniqueHorses = [...new Set(horses)];
-    uniqueHorses.forEach(h => {
-      if (!isNaN(h) && raceNo > 0) {
-        const key = `${raceNo}-${h}`;
-        if (!horseStats[key]) {
-          horseStats[key] = { raceNo, horseNo: h, count: 0 };
-        }
-        horseStats[key].count += 1;
-      }
-    });
-  });
-
-  // 排序：先按選擇人數（多到少），同分時按場次（細到大），再按馬號（細到大）
-  const sorted = Object.values(horseStats)
-    .sort((a, b) => {
-      if (b.count !== a.count) return b.count - a.count;
-      if (a.raceNo !== b.raceNo) return a.raceNo - b.raceNo;
-      return a.horseNo - b.horseNo;
-    })
-    .slice(0, 3);
-
-  if (sorted.length === 0) {
-    card.style.display = 'none';
-    return;
-  }
-
-  // 為每匹馬取得馬名
-  const horseNames = {};
-  for (const item of sorted) {
-    const horses = await fetchHorsesFromAPI(currentRaceDate, item.raceNo);
-    const horse = horses.find(h => h.horseNo === item.horseNo);
-    horseNames[`${item.raceNo}-${item.horseNo}`] = horse ? horse.horseName : `馬匹 ${item.horseNo}`;
-  }
-
-  // 顯示
-  card.style.display = 'block';
-  const medals = ['🥇', '🥈', '🥉'];
-  const colors = ['#fef3c7', '#e2e8f0', '#fed7aa'];
-  const textColors = ['#92400e', '#475569', '#9a3412'];
-
-  let html = '<div style="display: flex; gap: 12px; flex-wrap: wrap;">';
-  sorted.forEach((item, idx) => {
-    const horseName = horseNames[`${item.raceNo}-${item.horseNo}`] || `馬匹 ${item.horseNo}`;
-    html += `
-      <div style="flex: 1; min-width: 120px; background: ${colors[idx]}; padding: 14px 12px; border-radius: 16px; text-align: center;">
-        <div style="font-size: 1.5rem;">${medals[idx]}</div>
-        <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 4px;">第 ${item.raceNo} 場</div>
-        <div style="font-size: 1.3rem; font-weight: bold; color: ${textColors[idx]};">${item.horseNo} 號</div>
-        <div style="font-size: 0.8rem; color: ${textColors[idx]}; margin-top: 4px; font-weight: 500;">${horseName}</div>
-        <div style="font-size: 0.7rem; color: #64748b; margin-top: 6px; background: rgba(255,255,255,0.6); padding: 3px 6px; border-radius: 8px; display: inline-block;">
-          ${item.count} 人選擇
-        </div>
-      </div>
-    `;
-  });
-  html += '</div>';
-
-  content.innerHTML = html;
-}
     // ========== 排位熱度圖 ==========
     async function loadRankingChart() {
         if (!currentRaceDate) { document.getElementById('rankChart').innerHTML = '<div class="card">請先選擇賽日</div>'; return; }
@@ -1615,95 +1190,74 @@ async function loadFocusHorses() {
         html += '</div>';
         document.getElementById('rankChart').innerHTML = html;
     }
-    
+
     // ========== 投注詳情 ==========
-async function loadUserBets() {
-    const user = document.getElementById('detailUserSelect').value;
-    const raceDate = document.getElementById('detailRaceDate').value;
-    const raceNo = document.getElementById('detailRaceNo').value;
-    let query = supabaseClient.from('bets').select('*').order('race_date', { ascending: true }).order('race_no', { ascending: true });
-    if (user && user !== 'all') query = query.eq('participant', user);
-    if (raceDate && raceDate !== 'all') query = query.eq('race_date', raceDate);
-    if (raceNo && raceNo !== 'all') query = query.eq('race_no', parseInt(raceNo));
-    const { data, error } = await query;
-    if (error) { console.error(error); document.getElementById('detailList').innerHTML = '<div class="card">載入失敗</div>'; return; }
-    if (!data || !data.length) { document.getElementById('detailList').innerHTML = '<div class="card">無符合條件的投注紀錄</div>'; return; }
-    let html = '';
-    for (let b of data) {
-        let selectedHorses = '', allocation = '', refundMsg = '', reasonText = b.reason ? `📝 原因: ${b.reason}` : '', borderColor = '#cbd5e1';
-        const displayPayout = b.payout || 0;
-
-        // ★★★ 自動扣款紀錄：獨立顯示 ★★★
-        if (b.flexible_data && b.flexible_data.auto_deduct) {
-            html += `<div class="card" style="border-left:4px solid #ef4444; margin-bottom:12px;">
-              <div><strong>📅 ${b.race_date}</strong></div>
-              <div>👤 參賽者: ${b.participant}</div>
-              <div>⚠️ 自動扣款: $120 (未投注)</div>
-              <div style="color:#ef4444;">💰 扣款: -$120</div>
-            </div>`;
-            continue;
-        }
-        // ★★★ 自動扣款結束 ★★★
-
-        if (b.flexible_data && b.flexible_data.units) {
-            const fd = b.flexible_data;
-            const units = fd.units || {};
-            const horses = fd.horses ? fd.horses.split(',').join('、') : '';
-            const comboType = fd.comboType;
-            const banker = fd.banker;
-            const horseCount = fd.horseCount || (horses ? horses.split('、').length : 1);
-            let comboInfo = '';
-            if (comboType === 'banker' && banker) comboInfo = ` (膽拖 - 膽馬 ${banker})`;
-            else if (comboType === 'all' && horseCount > 1) comboInfo = ` (互串)`;
-            selectedHorses = `🐎 選馬: ${horses}${comboInfo}`;
-            const winUnits = units.win || 0;
-            const placeUnits = units.place || 0;
-            const quinellaGroups = units.quinella || 0;
-            const quinellaPlaceGroups = units.quinellaPlace || 0;
-            const multiplier = fd.multiplier || 1;
-            let allocationParts = [];
-            if (winUnits > 0) { if (comboType === 'banker' && horseCount > 1) allocationParts.push(`獨贏 ${winUnits}注 (只限膽馬)`); else if (horseCount > 1) allocationParts.push(`獨贏 ${winUnits}注/匹 (共${winUnits * horseCount}注)`); else allocationParts.push(`獨贏 ${winUnits}注`); }
-            if (placeUnits > 0) { if (comboType === 'banker' && horseCount > 1) allocationParts.push(`位置 ${placeUnits}注 (只限膽馬)`); else if (horseCount > 1) allocationParts.push(`位置 ${placeUnits}注/匹 (共${placeUnits * horseCount}注)`); else allocationParts.push(`位置 ${placeUnits}注`); }
-            if (quinellaGroups > 0) allocationParts.push(`連贏 ${quinellaGroups}組 (x${multiplier}=${quinellaGroups * multiplier}注)`);
-            if (quinellaPlaceGroups > 0) allocationParts.push(`位置Q ${quinellaPlaceGroups}組 (x${multiplier}=${quinellaPlaceGroups * multiplier}注)`);
-            allocation = `🎲 分配: ${allocationParts.join(' / ')}`;
-            if (b.refund === true && b.refund_amount > 0) {
-                const originalAmount = (b.amount || 0) + b.refund_amount;
-                if (b.refund_amount >= originalAmount) refundMsg = `<div style="color:#f59e0b;">🔄 退賽退款: 全額退款 $${b.refund_amount}（不計入統計）</div>`;
-                else refundMsg = `<div style="color:#f59e0b;">⚠️ 部分退款: 退款 $${b.refund_amount}</div>`;
-                borderColor = '#f59e0b';
+    async function loadUserBets() {
+        const user = document.getElementById('detailUserSelect').value;
+        const raceDate = document.getElementById('detailRaceDate').value;
+        const raceNo = document.getElementById('detailRaceNo').value;
+        let query = supabaseClient.from('bets').select('*').order('race_date', { ascending: true }).order('race_no', { ascending: true });
+        if (user && user !== 'all') query = query.eq('participant', user);
+        if (raceDate && raceDate !== 'all') query = query.eq('race_date', raceDate);
+        if (raceNo && raceNo !== 'all') query = query.eq('race_no', parseInt(raceNo));
+        const { data, error } = await query;
+        if (error) { console.error(error); document.getElementById('detailList').innerHTML = '<div class="card">載入失敗</div>'; return; }
+        if (!data || !data.length) { document.getElementById('detailList').innerHTML = '<div class="card">無符合條件的投注紀錄</div>'; return; }
+        let html = '';
+        for (let b of data) {
+            let selectedHorses = '', allocation = '', refundMsg = '', reasonText = b.reason ? `📝 原因: ${b.reason}` : '', borderColor = '#cbd5e1';
+            const displayPayout = b.payout || 0;
+            if (b.flexible_data && b.flexible_data.auto_deduct) {
+                html += `<div class="card" style="border-left:4px solid #ef4444; margin-bottom:12px;"><div><strong>📅 ${b.race_date}</strong></div><div>👤 參賽者: ${b.participant}</div><div>⚠️ 自動扣款: $120 (未投注)</div><div style="color:#ef4444;">💰 扣款: -$120</div></div>`;
+                continue;
             }
-        } else if (b.banker && b.banker !== '' && b.legs) {
-            selectedHorses = `🐎 膽馬: ${b.banker} / 腳馬: ${b.legs}`;
-            allocation = '🎲 分配: 膽馬獨贏1注 + 位置3注 + 連贏2注 + 位置Q2注';
-            if (b.refund === true && b.refund_amount > 0) {
-                const originalAmount = (b.amount || 0) + b.refund_amount;
-                if (b.refund_amount >= originalAmount) refundMsg = `<div style="color:#f59e0b;">🔄 退賽退款: 全額退款 $${b.refund_amount}（不計入統計）</div>`;
-                else refundMsg = `<div style="color:#f59e0b;">⚠️ 部分退款: 退款 $${b.refund_amount}</div>`;
-                borderColor = '#f59e0b';
+            if (b.flexible_data && b.flexible_data.units) {
+                const fd = b.flexible_data;
+                const units = fd.units || {};
+                const horses = fd.horses ? fd.horses.split(',').join('、') : '';
+                const comboType = fd.comboType;
+                const banker = fd.banker;
+                const horseCount = fd.horseCount || (horses ? horses.split('、').length : 1);
+                let comboInfo = '';
+                if (comboType === 'banker' && banker) comboInfo = ` (膽拖 - 膽馬 ${banker})`;
+                else if (comboType === 'all' && horseCount > 1) comboInfo = ` (互串)`;
+                selectedHorses = `🐎 選馬: ${horses}${comboInfo}`;
+                const winUnits = units.win || 0;
+                const placeUnits = units.place || 0;
+                const quinellaGroups = units.quinella || 0;
+                const quinellaPlaceGroups = units.quinellaPlace || 0;
+                const multiplier = fd.multiplier || 1;
+                let allocationParts = [];
+                if (winUnits > 0) { if (comboType === 'banker' && horseCount > 1) allocationParts.push(`獨贏 ${winUnits}注 (只限膽馬)`); else if (horseCount > 1) allocationParts.push(`獨贏 ${winUnits}注/匹 (共${winUnits * horseCount}注)`); else allocationParts.push(`獨贏 ${winUnits}注`); }
+                if (placeUnits > 0) { if (comboType === 'banker' && horseCount > 1) allocationParts.push(`位置 ${placeUnits}注 (只限膽馬)`); else if (horseCount > 1) allocationParts.push(`位置 ${placeUnits}注/匹 (共${placeUnits * horseCount}注)`); else allocationParts.push(`位置 ${placeUnits}注`); }
+                if (quinellaGroups > 0) allocationParts.push(`連贏 ${quinellaGroups}組 (x${multiplier}=${quinellaGroups * multiplier}注)`);
+                if (quinellaPlaceGroups > 0) allocationParts.push(`位置Q ${quinellaPlaceGroups}組 (x${multiplier}=${quinellaPlaceGroups * multiplier}注)`);
+                allocation = `🎲 分配: ${allocationParts.join(' / ')}`;
+                if (b.refund === true && b.refund_amount > 0) {
+                    const originalAmount = (b.amount || 0) + b.refund_amount;
+                    if (b.refund_amount >= originalAmount) refundMsg = `<div style="color:#f59e0b;">🔄 退賽退款: 全額退款 $${b.refund_amount}（不計入統計）</div>`;
+                    else refundMsg = `<div style="color:#f59e0b;">⚠️ 部分退款: 退款 $${b.refund_amount}</div>`;
+                    borderColor = '#f59e0b';
+                }
+            } else if (b.banker && b.banker !== '' && b.legs) {
+                selectedHorses = `🐎 膽馬: ${b.banker} / 腳馬: ${b.legs}`;
+                allocation = '🎲 分配: 膽馬獨贏1注 + 位置3注 + 連贏2注 + 位置Q2注';
+                if (b.refund === true && b.refund_amount > 0) {
+                    const originalAmount = (b.amount || 0) + b.refund_amount;
+                    if (b.refund_amount >= originalAmount) refundMsg = `<div style="color:#f59e0b;">🔄 退賽退款: 全額退款 $${b.refund_amount}（不計入統計）</div>`;
+                    else refundMsg = `<div style="color:#f59e0b;">⚠️ 部分退款: 退款 $${b.refund_amount}</div>`;
+                    borderColor = '#f59e0b';
+                }
             }
+            if (displayPayout > 0) borderColor = '#16a34a';
+            const actualStake = (b.amount || 0) - (b.refund_amount || 0);
+            const stakeDisplay = b.refund_amount > 0 ? `$${actualStake}（原 $${b.amount}，退款 $${b.refund_amount}）` : `$${actualStake}`;
+            html += `<div class="card" style="border-left:4px solid ${borderColor}; margin-bottom:12px;"><div><strong>📅 ${b.race_date} 第 ${b.race_no} 場</strong></div><div>👤 參賽者: ${b.participant}</div><div>${selectedHorses}</div><div>${allocation}</div>${reasonText ? `<div>${reasonText}</div>` : ''}${refundMsg}<div>💰 投注金額: ${stakeDisplay}</div><div>💰 派彩: $${displayPayout}</div></div>`;
         }
-        if (displayPayout > 0) borderColor = '#16a34a';
-        const actualStake = (b.amount || 0) - (b.refund_amount || 0);
-        const stakeDisplay = b.refund_amount > 0
-          ? `$${actualStake}（原 $${b.amount}，退款 $${b.refund_amount}）`
-          : `$${actualStake}`;
-
-        html += `<div class="card" style="border-left:4px solid ${borderColor}; margin-bottom:12px;">
-          <div><strong>📅 ${b.race_date} 第 ${b.race_no} 場</strong></div>
-          <div>👤 參賽者: ${b.participant}</div>
-          <div>${selectedHorses}</div>
-          <div>${allocation}</div>
-          ${reasonText ? `<div>${reasonText}</div>` : ''}
-          ${refundMsg}
-          <div>💰 投注金額: ${stakeDisplay}</div>
-          <div>💰 派彩: $${displayPayout}</div>
-        </div>`;
+        document.getElementById('detailList').innerHTML = html;
     }
-    document.getElementById('detailList').innerHTML = html;
-}
-    
-    // ========== 投注提交事件（整合編輯模式）==========
+
+    // ========== 投注提交（含 20 字原因驗證）==========
     document.getElementById('betForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!loggedInUser) { alert("請先登入"); return; }
@@ -1711,13 +1265,19 @@ async function loadUserBets() {
         const isEditing = submitBtn.dataset.mode === 'edit';
         const editingId = window.editingBetId;
         if (!validateTotalUnits()) { alert("總注數必須為12注 (總金額$120)"); return; }
+        const reasonCheck = document.getElementById('betReason').value.trim();
+        if (reasonCheck.length < REASON_MIN_LEN) {
+            alert(`投注原因必須寫夠 ${REASON_MIN_LEN} 字或以上\n（目前 ${reasonCheck.length} 字，尚差 ${REASON_MIN_LEN - reasonCheck.length} 字）`);
+            document.getElementById('betReason').focus();
+            return;
+        }
         const raceDate = document.getElementById('inputRaceDate').value;
         const raceNo = parseInt(document.getElementById('inputRaceNo').value);
         const horses = getSelectedHorses();
         if (horses.length === 0) { alert("請至少選擇一匹馬"); return; }
         const comboType = document.querySelector('input[name="comboType"]:checked')?.value;
         const bankerHorse = (comboType === 'banker') ? document.getElementById('bankerHorseSelect').value : null;
-        const reason = document.getElementById('betReason').value;
+        const reason = reasonCheck;
         const winUnits = parseInt(document.getElementById('winUnits').value) || 0;
         const placeUnits = parseInt(document.getElementById('placeUnits').value) || 0;
         const quinellaGroups = parseInt(document.getElementById('quinellaUnits').value) || 0;
@@ -1743,226 +1303,191 @@ async function loadUserBets() {
         if (existing && existing.length >= 2) { alert("⚠️ 每人每賽日限投 2 項投注。如需修改，請先刪除現有投注。"); return; }
         const { error } = await supabaseClient.from('bets').insert([{ participant: loggedInUser, race_date: raceDate, race_no: raceNo, banker: null, legs: null, payout: 0, reason: reason, flexible_data: flexibleData, amount: 120 }]);
         if (error) alert("投注失敗: " + error.message);
-        else {
-            alert("✅ 投注成功！");
-            resetBetForm();
-            loadMyBets(); loadUserBets(); loadRankingChart(); loadMonthlyRanking();
-        }
+        else { alert("✅ 投注成功！"); resetBetForm(); loadMyBets(); loadUserBets(); loadRankingChart(); loadMonthlyRanking(); }
     });
-    
+
     document.getElementById('clearBetForm').addEventListener('click', () => {
         if (window.editingBetId) { if (!confirm("確定要取消編輯嗎？修改將不會儲存。")) return; resetEditMode(); }
         else resetBetForm();
     });
-    
-    // ========== 個人統計 ==========
+
+    // ========== 統計（最近 8 個賽日）==========
     async function loadStatsForCurrentUser() {
-  const user = document.getElementById('statsUserSelect').value;
-  if (!user) {
-    document.getElementById('statsDisplay').innerHTML = '<div class="card">請選擇參賽者</div>';
-    return;
-  }
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth() + 1;
-  let startDate, endDate;
-  if (month === 6 || month === 7) {
-    startDate = `${year}-06-01`;
-    const lastDayOfJuly = new Date(year, 7, 0).getDate();
-    endDate = `${year}-07-${lastDayOfJuly}`;
-  } else {
-    const monthStr = String(month).padStart(2, '0');
-    startDate = `${year}-${monthStr}-01`;
-    const lastDay = new Date(year, month, 0).getDate();
-    endDate = `${year}-${monthStr}-${lastDay}`;
-  }
-  const { data, error } = await supabaseClient
-    .from('bets')
-    .select('payout, amount, refund_amount, refund, flexible_data')
-    .eq('participant', user)
-    .gte('race_date', startDate)
-    .lte('race_date', endDate)
-    .range(0, 9999);
+        const user = document.getElementById('statsUserSelect').value;
+        if (!user) { document.getElementById('statsDisplay').innerHTML = '<div class="card">請選擇參賽者</div>'; return; }
+        const raceDates = await getLastNRaceDates(STATS_RACE_COUNT);
+        if (raceDates.length === 0) { document.getElementById('statsDisplay').innerHTML = '<div class="card">尚無賽日資料</div>'; return; }
+        const { data, error } = await supabaseClient.from('bets').select('payout, amount, refund_amount, refund, flexible_data').eq('participant', user).in('race_date', raceDates).range(0, 9999);
+        if (error) { document.getElementById('statsDisplay').innerHTML = '<div class="card">查詢失敗</div>'; return; }
+        const allData = data || [];
+        const totalStake = allData.reduce((sum, b) => sum + ((b.amount || 0) - (b.refund_amount || 0)), 0);
+        const totalPayout = allData.reduce((sum, b) => sum + (b.payout || 0), 0);
+        const totalProfit = totalPayout - totalStake;
+        const roi = totalStake !== 0 ? ((totalProfit / totalStake) * 100).toFixed(1) : 0;
+        const totalRaces = allData.length;
+        const winningRaces = allData.filter(b => (b.payout || 0) > 0).length;
+        const winRate = totalRaces !== 0 ? ((winningRaces / totalRaces) * 100).toFixed(1) : 0;
+        const profitColor = totalProfit >= 0 ? '#16a34a' : '#b91c1c';
+        const roiColor = roi >= 0 ? '#16a34a' : '#b91c1c';
+        document.getElementById('statsDisplay').innerHTML = `
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center;">
+            <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;"><div style="font-size: 0.75rem; color: #64748b;">總投入</div><div style="font-size: 1.3rem; font-weight: bold; color: #1e6f3f;">$${totalStake.toLocaleString()}</div></div>
+            <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;"><div style="font-size: 0.75rem; color: #64748b;">總利潤</div><div style="font-size: 1.3rem; font-weight: bold; color: ${profitColor};">$${totalProfit.toLocaleString()}</div></div>
+            <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;"><div style="font-size: 0.75rem; color: #64748b;">勝率</div><div style="font-size: 1.3rem; font-weight: bold; color: #1e6f3f;">${winRate}%</div></div>
+            <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;"><div style="font-size: 0.75rem; color: #64748b;">回報率</div><div style="font-size: 1.3rem; font-weight: bold; color: ${roiColor};">${roi}%</div></div>
+          </div>
+          <div style="margin-top: 8px; font-size: 0.7rem; color: #64748b; text-align: center;">最近 ${raceDates.length} 個賽日（${raceDates[0]} 至 ${raceDates[raceDates.length - 1]}），共 ${totalRaces} 筆投注（${winningRaces} 筆獲利）</div>`;
+    }
 
-  if (error) {
-    document.getElementById('statsDisplay').innerHTML = '<div class="card">查詢失敗</div>';
-    return;
-  }
-
-  const allData = data || [];
-  // ★★★ 修改：總投入扣除退款金額 ★★★
-  const totalStake = (data || []).reduce((sum, b) => sum + ((b.amount || 0) - (b.refund_amount || 0)), 0);
-  const totalPayout = (data || []).reduce((sum, b) => sum + (b.payout || 0), 0);
-  const totalProfit = totalPayout - totalStake;
-  const roi = totalStake !== 0 ? ((totalProfit / totalStake) * 100).toFixed(1) : 0;
-  const totalRaces = allData.length;
-  const winningRaces = allData.filter(b => (b.payout || 0) > 0).length;
-  const winRate = totalRaces !== 0 ? ((winningRaces / totalRaces) * 100).toFixed(1) : 0;
-  const profitColor = totalProfit >= 0 ? '#16a34a' : '#b91c1c';
-  const roiColor = roi >= 0 ? '#16a34a' : '#b91c1c';
-
-  document.getElementById('statsDisplay').innerHTML = `
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center;">
-      <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;">
-        <div style="font-size: 0.75rem; color: #64748b;">總投入</div>
-        <div style="font-size: 1.3rem; font-weight: bold; color: #1e6f3f;">$${totalStake.toLocaleString()}</div>
-      </div>
-      <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;">
-        <div style="font-size: 0.75rem; color: #64748b;">總利潤</div>
-        <div style="font-size: 1.3rem; font-weight: bold; color: ${profitColor};">$${totalProfit.toLocaleString()}</div>
-      </div>
-      <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;">
-        <div style="font-size: 0.75rem; color: #64748b;">勝率</div>
-        <div style="font-size: 1.3rem; font-weight: bold; color: #1e6f3f;">${winRate}%</div>
-      </div>
-      <div style="background: #f8fafc; padding: 14px 8px; border-radius: 16px;">
-        <div style="font-size: 0.75rem; color: #64748b;">回報率</div>
-        <div style="font-size: 1.3rem; font-weight: bold; color: ${roiColor};">${roi}%</div>
-      </div>
-    </div>
-    <div style="margin-top: 8px; font-size: 0.7rem; color: #64748b; text-align: center;">
-      共 ${totalRaces} 筆投注 (${winningRaces} 筆獲利)
-    </div>
-  `;
-}
-    
-    // ========== 每月排名 ==========
+    // ========== 排名（最近 8 個賽日）==========
     async function loadMonthlyRanking() {
-  try {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1;
-    let startDate, endDate, displayTitle = '';
-    if (month === 6 || month === 7) {
-      startDate = `${year}-06-01`;
-      const lastDayOfJuly = new Date(year, 7, 0).getDate();
-      endDate = `${year}-07-${lastDayOfJuly}`;
-      displayTitle = `📅 ${year}年6-7月合併 (${startDate} 至 ${endDate})`;
-    } else {
-      const monthStr = String(month).padStart(2, '0');
-      startDate = `${year}-${monthStr}-01`;
-      const lastDay = new Date(year, month, 0).getDate();
-      endDate = `${year}-${monthStr}-${lastDay}`;
-      displayTitle = `📅 ${year}年${month}月 (${startDate} 至 ${endDate})`;
+        try {
+            const raceDates = await getLastNRaceDates(STATS_RACE_COUNT);
+            const monthDisplay = document.getElementById('monthDisplay');
+            if (raceDates.length === 0) {
+                if (monthDisplay) monthDisplay.textContent = '尚無賽日資料';
+                document.getElementById('rankingTableContainer').innerHTML = '<div class="info-note">尚無資料</div>';
+                return;
+            }
+            if (monthDisplay) monthDisplay.innerHTML = `📅 最近 ${raceDates.length} 個賽日：${raceDates[0]} 至 ${raceDates[raceDates.length - 1]}`;
+            const { data: parts } = await supabaseClient.from('participants').select('name');
+            const participantNames = (parts || []).map(p => p.name);
+            let allBets = [];
+            let hasMore = true, page = 0, pageSize = 1000;
+            while (hasMore) {
+                const { data: pageData, error } = await supabaseClient.from('bets').select('participant, payout, amount, refund, refund_amount').in('race_date', raceDates).range(page * pageSize, (page + 1) * pageSize - 1);
+                if (error) break;
+                if (!pageData || pageData.length === 0) hasMore = false;
+                else { allBets = allBets.concat(pageData); page++; if (pageData.length < pageSize) hasMore = false; }
+            }
+            const statsMap = new Map();
+            participantNames.forEach(name => statsMap.set(name, { totalStake: 0, totalPayout: 0 }));
+            (allBets || []).forEach(bet => {
+                if (!statsMap.has(bet.participant)) statsMap.set(bet.participant, { totalStake: 0, totalPayout: 0 });
+                const s = statsMap.get(bet.participant);
+                s.totalStake += (bet.amount || 0) - (bet.refund_amount || 0);
+                s.totalPayout += bet.payout || 0;
+            });
+            const ranking = Array.from(statsMap.entries()).map(([name, s]) => {
+                const totalProfit = s.totalPayout - s.totalStake;
+                return { name, totalStake: s.totalStake, totalProfit, roi: s.totalStake === 0 ? 0 : ((totalProfit / s.totalStake) * 100).toFixed(1) };
+            }).sort((a, b) => { if (b.totalProfit !== a.totalProfit) return b.totalProfit - a.totalProfit; return a.name.localeCompare(b.name, 'zh-HK'); });
+            let html = `<div style="overflow-x: auto; -webkit-overflow-scrolling: touch;"><table style="width: 100%; min-width: 500px; border-collapse: collapse; font-size: 0.7rem;"><thead><tr style="background: #e6f7ec; border-bottom: 1px solid #cbd5e1;"><th style="padding: 8px 6px; text-align: center; width: 55px;">排名</th><th style="padding: 8px 6px; text-align: left; min-width: 90px;">參賽者</th><th style="padding: 8px 6px; text-align: left; width: 70px;">總投入</th><th style="padding: 8px 6px; text-align: left; width: 70px;">總利潤</th><th style="padding: 8px 6px; text-align: left; width: 70px;">回報率</th></tr></thead><tbody>`;
+            if (ranking.length === 0) html += `<tr><td colspan="5" style="text-align:center; padding:20px;">📭 尚無投注紀錄</td></tr>`;
+            else {
+                ranking.forEach((item, idx) => {
+                    const roiValue = parseFloat(item.roi);
+                    const roiColor = roiValue >= 0 ? '#16a34a' : '#b91c1c';
+                    const profitColor = item.totalProfit > 0 ? '#16a34a' : (item.totalProfit < 0 ? '#b91c1c' : '#475569');
+                    let rankDisplay; if (idx === 0) rankDisplay = '🥇'; else if (idx === 1) rankDisplay = '🥈'; else if (idx === 2) rankDisplay = '🥉'; else rankDisplay = `${idx+1}`;
+                    html += `<tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 6px 6px; text-align: center;">${rankDisplay}</td><td style="padding: 6px 6px; text-align: left; white-space: nowrap;">${item.name}</td><td style="padding: 6px 6px; text-align: left;">$${item.totalStake}</td><td style="padding: 6px 6px; text-align: left; color: ${profitColor};">$${item.totalProfit}</td><td style="padding: 6px 6px; text-align: left; color: ${roiColor};">${item.roi}%</td></tr>`;
+                });
+            }
+            html += `</tbody></table></div>`;
+            const table = document.getElementById('rankingTable');
+            if (table) table.innerHTML = html;
+        } catch (err) { console.error("排名計算異常:", err); }
     }
-    const monthDisplay = document.getElementById('monthDisplay');
-    if (monthDisplay) monthDisplay.innerHTML = displayTitle;
 
-    const { data: allParticipants, error: pErr } = await supabaseClient.from('participants').select('name');
-    if (pErr) return;
-    const participantNames = allParticipants.map(p => p.name);
-
-    let allBets = [];
-    let hasMore = true;
-    let page = 0;
-    const pageSize = 1000;
-    while (hasMore) {
-      const { data: pageData, error } = await supabaseClient
-        .from('bets')
-        .select('participant, payout, amount, refund, refund_amount') // ★ 加入 refund_amount
-        .gte('race_date', startDate)
-        .lte('race_date', endDate)
-        .range(page * pageSize, (page + 1) * pageSize - 1);
-      if (error) break;
-      if (!pageData || pageData.length === 0) {
-        hasMore = false;
-      } else {
-        allBets = allBets.concat(pageData);
-        page++;
-        if (pageData.length < pageSize) hasMore = false;
-      }
-    }
-
-    const statsMap = new Map();
-    participantNames.forEach(name => {
-      statsMap.set(name, { totalStake: 0, totalPayout: 0 });
-    });
-
-    (allBets || []).forEach(bet => {
-      const name = bet.participant;
-      if (!statsMap.has(name)) statsMap.set(name, { totalStake: 0, totalPayout: 0 });
-      const s = statsMap.get(name);
-      // ★ 總投入扣除退款金額
-      s.totalStake += (bet.amount || 0) - (bet.refund_amount || 0);
-      s.totalPayout += bet.payout || 0;
-    });
-
-    const ranking = Array.from(statsMap.entries()).map(([name, s]) => {
-      const totalProfit = s.totalPayout - s.totalStake;
-      return {
-        name,
-        totalStake: s.totalStake,
-        totalProfit: totalProfit,
-        roi: s.totalStake === 0 ? 0 : ((totalProfit / s.totalStake) * 100).toFixed(1)
-      };
-    }).sort((a, b) => {
-      if (b.totalProfit !== a.totalProfit) {
-        return b.totalProfit - a.totalProfit;
-      }
-      return a.name.localeCompare(b.name, 'zh-HK');
-    });
-
-    let html = `<div style="overflow-x: auto; -webkit-overflow-scrolling: touch;"><table style="width: 100%; min-width: 500px; border-collapse: collapse; font-size: 0.7rem;"><thead><tr style="background: #e6f7ec; border-bottom: 1px solid #cbd5e1;"><th style="padding: 8px 6px; text-align: center; width: 55px;">排名</th><th style="padding: 8px 6px; text-align: left; min-width: 90px;">參賽者</th><th style="padding: 8px 6px; text-align: left; width: 70px;">總投入</th><th style="padding: 8px 6px; text-align: left; width: 70px;">總利潤</th><th style="padding: 8px 6px; text-align: left; width: 70px;">回報率</th></tr></thead><tbody>`;
-    if (ranking.length === 0) {
-      html += `<tr><td colspan="5" style="text-align:center; padding:20px;">📭 該月份尚無投注紀錄</td></tr>`;
-    } else {
-      ranking.forEach((item, idx) => {
-        const roiValue = parseFloat(item.roi);
-        const roiColor = roiValue >= 0 ? '#16a34a' : '#b91c1c';
-        const profitColor = item.totalProfit > 0 ? '#16a34a' : (item.totalProfit < 0 ? '#b91c1c' : '#475569');
-        let rankDisplay;
-        if (idx === 0) rankDisplay = '🥇';
-        else if (idx === 1) rankDisplay = '🥈';
-        else if (idx === 2) rankDisplay = '🥉';
-        else rankDisplay = `${idx+1}`;
-        html += `<tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 6px 6px; text-align: center;">${rankDisplay}</td><td style="padding: 6px 6px; text-align: left; white-space: nowrap;">${item.name}</td><td style="padding: 6px 6px; text-align: left;">$${item.totalStake}</td><td style="padding: 6px 6px; text-align: left; color: ${profitColor};">$${item.totalProfit}</td><td style="padding: 6px 6px; text-align: left; color: ${roiColor};">${item.roi}%</td></tr>`;
-      });
-    }
-    html += `</tbody></table></div>`;
-    const table = document.getElementById('rankingTable');
-    if (table) table.innerHTML = html;
-  } catch (err) {
-    console.error("排名計算異常:", err);
-  }
-}
-    
     // ========== 管理頁面 ==========
-    async function loadAdminBets() {
-  const { data } = await supabaseClient.from('bets').select('*').order('created_at', { ascending: false }).limit(50);
-  if (!data) return;
-  document.getElementById('adminBetsList').innerHTML = `<table style="width:100%; font-size:0.75rem; border-collapse: collapse;"><thead><tr style="background:#f1f5f9;"><th style="padding:8px; text-align:left;">參賽者</th><th style="padding:8px; text-align:left;">賽日/場</th><th style="padding:8px; text-align:left;">投注內容</th><th style="padding:8px; text-align:left;">派彩</th><th style="padding:8px; text-align:left;">操作</th></tr></thead><tbody>${data.map(b => {
-    let betDetail = '';
-    const amount = b.amount || 120;
-    const refundAmount = b.refund_amount || 0;
-    const actualAmount = amount - refundAmount;
-
-    if (b.flexible_data && b.flexible_data.auto_deduct) {
-      betDetail = '⚠️ 自動扣款 $120 (未投注)';
-    } else if (b.flexible_data && b.flexible_data.units) {
-      const fd = b.flexible_data;
-      const units = fd.units || {};
-      const horses = fd.horses || '';
-      const comboType = fd.comboType === 'banker' ? `膽拖(膽${fd.banker})` : (fd.comboType === 'all' ? '互串' : '');
-      let parts = [];
-      if (units.win > 0) parts.push(`獨贏${units.win}注`);
-      if (units.place > 0) parts.push(`位置${units.place}注`);
-      if (units.quinella > 0) parts.push(`連贏${units.quinella}組`);
-      if (units.quinellaPlace > 0) parts.push(`位置Q${units.quinellaPlace}組`);
-      betDetail = `🐎 ${horses} ${comboType} | ${parts.join(' / ')} | 總額$${actualAmount}`;
-      if (refundAmount > 0) {
-        betDetail += ` <span style="color:#f59e0b;">(退款 $${refundAmount})</span>`;
-      }
-    } else if (b.banker && b.banker !== '') {
-      betDetail = `🐎 膽${b.banker} / 腳${b.legs} | 膽馬獨贏1注+位置3注+連贏2注+位置Q2注 | 總額$${actualAmount}`;
-      if (refundAmount > 0) {
-        betDetail += ` <span style="color:#f59e0b;">(退款 $${refundAmount})</span>`;
-      }
+    async function verifyAdmin() {
+        const pwd = document.getElementById('adminPwd').value;
+        if (pwd === ADMIN_PASSWORD) {
+            adminUnlocked = true;
+            document.getElementById('adminAuth').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            await Promise.all([loadAdminBets(), loadPinManagement(), loadCutoffTime(), loadParticipants(), loadRaceDays()]);
+        } else {
+            alert('❌ 管理密碼錯誤');
+        }
     }
-    const payoutColor = (b.payout || 0) > 0 ? '#16a34a' : '#64748b';
-    return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px;">${b.participant}</td><td style="padding:8px;">${b.race_date}/${b.race_no}</td><td style="padding:8px; font-size:0.7rem;">${betDetail}</td><td style="padding:8px; color:${payoutColor}; font-weight:bold;">$${b.payout || 0}</td><td style="padding:8px;"><button onclick="deleteBet(${b.id})" style="background:#ef4444; color:white; border:none; border-radius:6px; padding:4px 8px; cursor:pointer;">刪除</button></td></tr>`;
-  }).join('')}</tbody></table>`;
-}
-    
+
+    async function loadAdminBets() {
+        const { data } = await supabaseClient.from('bets').select('*').order('created_at', { ascending: false }).limit(50);
+        if (!data) return;
+        document.getElementById('adminBetsList').innerHTML = `<table style="width:100%; font-size:0.75rem; border-collapse: collapse;"><thead><tr style="background:#f1f5f9;"><th style="padding:8px; text-align:left;">參賽者</th><th style="padding:8px; text-align:left;">賽日/場</th><th style="padding:8px; text-align:left;">投注內容</th><th style="padding:8px; text-align:left;">派彩</th><th style="padding:8px; text-align:left;">操作</th></tr></thead><tbody>${data.map(b => {
+            let betDetail = '';
+            const amount = b.amount || 120;
+            const refundAmount = b.refund_amount || 0;
+            const actualAmount = amount - refundAmount;
+            if (b.flexible_data && b.flexible_data.auto_deduct) betDetail = '⚠️ 自動扣款 $120 (未投注)';
+            else if (b.flexible_data && b.flexible_data.units) {
+                const fd = b.flexible_data; const units = fd.units || {}; const horses = fd.horses || '';
+                const comboType = fd.comboType === 'banker' ? `膽拖(膽${fd.banker})` : (fd.comboType === 'all' ? '互串' : '');
+                let parts = [];
+                if (units.win > 0) parts.push(`獨贏${units.win}注`);
+                if (units.place > 0) parts.push(`位置${units.place}注`);
+                if (units.quinella > 0) parts.push(`連贏${units.quinella}組`);
+                if (units.quinellaPlace > 0) parts.push(`位置Q${units.quinellaPlace}組`);
+                betDetail = `🐎 ${horses} ${comboType} | ${parts.join(' / ')} | 總額$${actualAmount}`;
+                if (refundAmount > 0) betDetail += ` <span style="color:#f59e0b;">(退款 $${refundAmount})</span>`;
+            } else if (b.banker && b.banker !== '') {
+                betDetail = `🐎 膽${b.banker} / 腳${b.legs} | 膽馬獨贏1注+位置3注+連贏2注+位置Q2注 | 總額$${actualAmount}`;
+                if (refundAmount > 0) betDetail += ` <span style="color:#f59e0b;">(退款 $${refundAmount})</span>`;
+            }
+            const payoutColor = (b.payout || 0) > 0 ? '#16a34a' : '#64748b';
+            return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px;">${b.participant}</td><td style="padding:8px;">${b.race_date}/${b.race_no}</td><td style="padding:8px; font-size:0.7rem;">${betDetail}</td><td style="padding:8px; color:${payoutColor}; font-weight:bold;">$${b.payout || 0}</td><td style="padding:8px;"><button onclick="deleteBet(${b.id})" style="background:#ef4444; color:white; border:none; border-radius:6px; padding:4px 8px; cursor:pointer;">刪除</button></td></tr>`;
+        }).join('')}</tbody></table>`;
+    }
+
+    window.deleteBet = async (id) => {
+        if (!confirm("刪除？")) return;
+        await supabaseClient.from('bets').delete().eq('id', id);
+        loadAdminBets(); loadRankingChart(); loadUserBets(); loadMonthlyRanking();
+    };
+
+    // ========== 人員管理 ==========
+    async function addParticipant() {
+        const name = document.getElementById('newUserName').value.trim();
+        if (!name) { alert('請輸入名稱'); return; }
+        if (await isParticipantFull()) { alert(`⚠️ 參賽人數已達上限（${MAX_PARTICIPANTS} 人），無法新增。`); return; }
+        const { error } = await supabaseClient.from('participants').insert([{ name, pin: '0000', is_approved: true }]);
+        if (error) { alert('新增失敗: ' + error.message); return; }
+        alert('✅ 已新增');
+        document.getElementById('newUserName').value = '';
+        await loadParticipants();
+        await loadLoginParticipants();
+    }
+
+    window.deleteParticipant = async (id) => {
+        if (!confirm('確定刪除此參賽者？')) return;
+        await supabaseClient.from('participants').delete().eq('id', id);
+        await loadParticipants();
+        await loadLoginParticipants();
+    };
+
+    window.deleteAllParticipants = async () => {
+        if (!confirm('⚠️ 確定刪除所有參賽者？此操作不可復原！')) return;
+        if (!confirm('再次確認：真係要全刪？')) return;
+        await supabaseClient.from('participants').delete().neq('id', 0);
+        await loadParticipants();
+        await loadLoginParticipants();
+    };
+
+    // ========== 賽日管理 ==========
+    async function addRaceDay() {
+        const date = document.getElementById('newRaceDate').value;
+        if (!date) { alert('請選擇日期'); return; }
+        const { error } = await supabaseClient.from('race_days').insert([{ race_date: date }]);
+        if (error) { alert('新增失敗: ' + error.message); return; }
+        alert('✅ 已新增賽日');
+        document.getElementById('newRaceDate').value = '';
+        await loadRaceDays();
+    }
+
+    window.deleteRaceDay = async (id) => {
+        if (!confirm('確定刪除此賽日？')) return;
+        await supabaseClient.from('race_days').delete().eq('id', id);
+        await loadRaceDays();
+    };
+
+    window.deleteAllRaceDays = async () => {
+        if (!confirm('⚠️ 確定刪除所有賽日？此操作不可復原！')) return;
+        if (!confirm('再次確認：真係要全刪？')) return;
+        await supabaseClient.from('race_days').delete().neq('id', 0);
+        await loadRaceDays();
+    };
+
     // ========== PIN 碼管理 ==========
     async function loadPinManagement() {
         const { data, error } = await supabaseClient.from('participants').select('id, name, pin').order('name');
@@ -1979,7 +1504,7 @@ async function loadUserBets() {
             list.innerHTML = html;
         }
     }
-    
+
     async function resetPin(participantName) {
         if (!participantName) { alert("請選擇參賽者"); return; }
         if (!confirm(`確定要重設「${participantName}」的 PIN 碼嗎？`)) return;
@@ -1989,7 +1514,7 @@ async function loadUserBets() {
         alert(`✅ ${participantName} 的 PIN 碼已重設為: ${newPin}`);
         loadPinManagement();
     }
-    
+
     async function updatePin() {
         const participant = document.getElementById('pinParticipantSelect')?.value;
         const newPin = document.getElementById('newPinInput')?.value.trim();
@@ -2001,7 +1526,7 @@ async function loadUserBets() {
         document.getElementById('newPinInput').value = '';
         loadPinManagement();
     }
-    
+
     async function batchResetAllPins() {
         if (!confirm("確定要重設所有參賽者的 PIN 碼嗎？")) return;
         const { data: participants, error } = await supabaseClient.from('participants').select('id, name');
@@ -2015,7 +1540,7 @@ async function loadUserBets() {
         alert(`✅ 已重設 ${results.length} 位參賽者的 PIN 碼\n\n${results.join('\n')}`);
         loadPinManagement();
     }
-    
+
     async function exportPins() {
         const { data, error } = await supabaseClient.from('participants').select('name, pin').order('name');
         if (error) { alert("載入失敗: " + error.message); return; }
@@ -2029,7 +1554,7 @@ async function loadUserBets() {
         a.click();
         URL.revokeObjectURL(url);
     }
-    
+
     // ========== 自動結算 ==========
     async function loadRaceDaysForAutoSettle() {
         const { data, error } = await supabaseClient.from('race_days').select('race_date').order('race_date', { ascending: false });
@@ -2037,7 +1562,7 @@ async function loadUserBets() {
         const select = document.getElementById('autoSettleRaceDate');
         if (select) select.innerHTML = '<option value="">-- 請選擇 --</option>' + data.map(d => `<option value="${d.race_date}">${d.race_date}</option>`).join('');
     }
-    
+
     document.getElementById('autoSettleBtn')?.addEventListener('click', async () => {
         const raceDate = document.getElementById('autoSettleRaceDate')?.value;
         if (!raceDate) return alert('請選擇賽日');
@@ -2049,525 +1574,209 @@ async function loadUserBets() {
             if (error) throw error;
             if (data.errors && data.errors.length > 0) msg.innerHTML = `⚠️ 部分場次結算失敗：<br>${data.errors.join('<br>')}<br>已成功處理 ${data.settledCount} 條紀錄。`;
             else msg.innerHTML = `✅ 結算完成！共處理 ${data.settledCount} 條投注紀錄。`;
-            loadAdminBets(); loadMonthlyRanking(); loadUserBets();
+            await checkAndEliminate();
+            loadAdminBets(); loadMonthlyRanking(); loadUserBets(); loadParticipants();
             if (document.getElementById('stats-page').classList.contains('active-page')) loadStatsForCurrentUser();
         } catch (err) { msg.innerHTML = `❌ 結算失敗：${err.message}`; } finally { btn.disabled = false; }
     });
-    
-    // ========== 管理員其他操作 ==========
-window.deleteBet = async (id) => { 
-    if(confirm("刪除？")) { 
-        await supabaseClient.from('bets').delete().eq('id', id); 
-        loadAdminBets(); loadRankingChart(); loadStatsForCurrentUser(); loadUserBets(); loadMonthlyRanking(); 
-    } 
-};
 
-window.deleteParticipant = async (id) => { 
-    if(confirm("刪除參賽者會刪除所有投注")) { 
-        const p = participants.find(p=>p.id===id); 
-        if(p) await supabaseClient.from('bets').delete().eq('participant', p.name); 
-        await supabaseClient.from('participants').delete().eq('id', id); 
-        loadParticipants(); loadAdminBets(); loadRankingChart(); loadUserBets(); loadMonthlyRanking(); 
-    } 
-};
-
-window.deleteRaceDay = async (id) => { 
-    if(confirm("刪除賽日會刪除該日所有投注")) { 
-        const d = raceDays.find(r=>r.id===id); 
-        if(d) await supabaseClient.from('bets').delete().eq('race_date', d.race_date); 
-        await supabaseClient.from('race_days').delete().eq('id', id); 
-        loadRaceDays(); loadAdminBets(); loadUserBets(); loadMonthlyRanking(); 
-    } 
-};
-
-window.addParticipant = async () => { 
-    const name = document.getElementById('newUserName').value.trim(); 
-    if(name) { 
-        await supabaseClient.from('participants').insert([{name}]); 
-        document.getElementById('newUserName').value=''; 
-        loadParticipants(); loadMonthlyRanking(); 
-    } 
-};
-
-window.addRaceDay = async () => { 
-    const date = document.getElementById('newRaceDate').value; 
-    if(date) { 
-        await supabaseClient.from('race_days').insert([{race_date:date}]); 
-        loadRaceDays(); 
-    } 
-};
-
-// ===== 一鍵刪除所有人員 =====
-window.deleteAllParticipants = async () => {
-    if (!confirm("⚠️ 警告：這將刪除【所有】參賽者及其所有投注紀錄！\n此操作無法復原，確定要繼續嗎？")) return;
-    
-    const verify = prompt("請輸入 'DELETE' 以確認刪除所有參賽者：");
-    if (verify !== 'DELETE') {
-        alert("❌ 取消刪除");
-        return;
-    }
-
-    try {
-        // 1. 先刪除所有投注紀錄 (bets)
-        const { error: betsError } = await supabaseClient
-            .from('bets')
-            .delete()
-            .neq('id', 0);
-
-        if (betsError) throw betsError;
-
-        // 2. 再刪除所有參賽者 (participants)
-        const { error: pError } = await supabaseClient
-            .from('participants')
-            .delete()
-            .neq('id', 0);
-
-        if (pError) throw pError;
-
-        alert("✅ 已成功刪除所有參賽者及相關投注紀錄。");
-        
-        // 重新載入相關數據
-        loadParticipants();
-        loadAdminBets();
-        loadPinManagement();
-        loadRankingChart();
-        loadUserBets();
-        loadMonthlyRanking();
-        loadLoginParticipants(); // 更新登入頁的下拉選單
-
-    } catch (err) {
-        console.error("一鍵刪除人員失敗:", err);
-        alert("❌ 刪除失敗: " + err.message);
-    }
-};
-
-// ===== 一鍵刪除所有賽日 =====
-window.deleteAllRaceDays = async () => {
-    if (!confirm("⚠️ 警告：這將刪除【所有】賽日及其所有投注紀錄！\n此操作無法復原，確定要繼續嗎？")) return;
-    
-    const verify = prompt("請輸入 'DELETE' 以確認刪除所有賽日：");
-    if (verify !== 'DELETE') {
-        alert("❌ 取消刪除");
-        return;
-    }
-
-    try {
-        // 1. 先刪除所有投注紀錄 (bets)
-        const { error: betsError } = await supabaseClient
-            .from('bets')
-            .delete()
-            .neq('id', 0);
-
-        if (betsError) throw betsError;
-
-        // 2. 再刪除所有賽日 (race_days)
-        const { error: rError } = await supabaseClient
-            .from('race_days')
-            .delete()
-            .neq('id', 0);
-
-        if (rError) throw rError;
-
-        alert("✅ 已成功刪除所有賽日及相關投注紀錄。");
-        
-        // 重新載入相關數據
-        loadRaceDays();
-        loadAdminBets();
-        loadUserBets();
-        loadMonthlyRanking();
-        loadRankingChart();
-
-    } catch (err) {
-        console.error("一鍵刪除賽日失敗:", err);
-        alert("❌ 刪除失敗: " + err.message);
-    }
-};
-
-window.verifyAdmin = function() {
-    const pwdInput = document.getElementById('adminPwd');
-    const checkPwd = () => {
-        if (pwdInput.value === 'LBadmin') {
-            adminUnlocked = true;
-            document.getElementById('adminAuth').style.display = 'none';
-            document.getElementById('adminPanel').style.display = 'block';
-            loadAdminBets();
-            loadPinManagement();
-        } else { alert("密碼錯誤"); }
+    // ========== 報名 Modal ==========
+    window.openRegisterModal = (e) => {
+        if (e) e.preventDefault();
+        document.getElementById('registerFormArea').style.display = 'block';
+        document.getElementById('registerPaymentArea').style.display = 'none';
+        document.getElementById('registerNameInput').value = '';
+        document.getElementById('registerError').style.display = 'none';
+        document.getElementById('registerModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('registerNameInput').focus(), 100);
     };
-    const btn = document.querySelector('#adminAuth button');
-    if (btn) btn.onclick = checkPwd;
-    pwdInput.onkeypress = (e) => { if (e.key === 'Enter') { checkPwd(); } };
-};
-    
-    async function applyInputLockStatus() {
-        try {
-            const { data } = await supabaseClient.from('sys_config').select('value').eq('key','is_input_enabled').single();
-            const isManualLock = data && data.value === 'false';
-            const raceDate = document.getElementById('inputRaceDate').value;
-            const isTimeLocked = raceDate && getSecondsUntilCutoff(raceDate, currentCutoffTime) <= 0;
-            const isLocked = isManualLock || isTimeLocked;
-            const submitBtn = document.getElementById('submitBtn');
-            if (submitBtn) submitBtn.disabled = isLocked;
-            const lockMsg = document.getElementById('inputLockMsg');
-            if (lockMsg) {
-                lockMsg.style.display = isLocked ? 'block' : 'none';
-                if (isManualLock) lockMsg.innerHTML = "🔒 管理員已暫停輸入 (封盤中)";
-                else if (isTimeLocked) lockMsg.innerHTML = `🔒 已封盤 (賽日 ${raceDate} ${currentCutoffTime} 截止)`;
-            }
-            const toggleBtn = document.getElementById('toggleInputBtn');
-            if(toggleBtn) { toggleBtn.innerText = isManualLock ? "🟢 開放輸入" : "🔴 暫停輸入"; toggleBtn.style.background = isManualLock ? "#1e6f3f" : "#be123c"; }
-        } catch(e) {}
-    }
-    
-    window.toggleInputLock = async () => {
-        const { data } = await supabaseClient.from('sys_config').select('value').eq('key','is_input_enabled').single();
-        const newVal = data.value === 'true' ? 'false' : 'true';
-        await supabaseClient.from('sys_config').update({ value: newVal }).eq('key','is_input_enabled');
-        await applyInputLockStatus();
-    };
-    
-    // ===== 賽果頁：載入派彩表 =====
-    async function loadResultDisplay() {
-        const raceDateEl = document.getElementById('resultRaceDate');
-        const raceNoEl = document.getElementById('resultRaceNo');
-        if (!raceDateEl || !raceNoEl) return;
-        const raceDate = raceDateEl.value;
-        const raceNo = raceNoEl.value;
-        if (!raceDate || !raceNo) { document.getElementById('resultDisplay').innerHTML = '<div class="info-note">請選擇賽日同場次</div>'; return; }
-        document.getElementById('resultDisplay').innerHTML = '<div class="info-note">載入中...</div>';
-        const { data: dividends, error: divError } = await supabaseClient.from('race_dividends').select('*').eq('race_date', raceDate).eq('race_no', parseInt(raceNo));
-        const { data: bets, error: betError } = await supabaseClient.from('bets').select('participant, payout, flexible_data').eq('race_date', raceDate).eq('race_no', parseInt(raceNo)).eq('settled', true);
-        let html = '';
-        html += '<h3 style="margin-bottom:12px;">💰 官方派彩表</h3>';
-        if (divError || !dividends || dividends.length === 0) html += '<div class="info-note">該場未有派彩數據（可能未結算）</div>';
-        else {
-            const pools = { WIN: [], PLA: [], QIN: [], QPL: [] };
-            dividends.forEach(d => { if (pools[d.pool_type]) pools[d.pool_type].push(d); });
-            const poolNames = { WIN: '獨贏', PLA: '位置', QIN: '連贏', QPL: '位置Q' };
-            html += '<table style="width:100%; border-collapse:collapse; font-size:0.8rem; margin-bottom:20px;">';
-            html += '<thead><tr style="background:#e6f7ec;"><th style="padding:8px; text-align:left;">彩池</th><th style="padding:8px; text-align:left;">勝出組合</th><th style="padding:8px; text-align:right;">派彩 (HK$)</th></tr></thead><tbody>';
-            ['WIN', 'PLA', 'QIN', 'QPL'].forEach(poolType => {
-                const poolData = pools[poolType];
-                if (poolData.length === 0) return;
-                poolData.sort((a, b) => {
-                    if (poolType === 'WIN' || poolType === 'PLA') return parseInt(a.winning_combination) - parseInt(b.winning_combination);
-                    return a.winning_combination.localeCompare(b.winning_combination);
-                });
-                poolData.forEach((d, idx) => {
-                    const poolLabel = idx === 0 ? poolNames[poolType] : '';
-                    html += `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px; font-weight:${idx === 0 ? 'bold' : 'normal'};">${poolLabel}</td><td style="padding:8px;">${d.winning_combination}</td><td style="padding:8px; text-align:right;">${parseFloat(d.dividend).toFixed(2)}</td></tr>`;
-                });
-            });
-            html += '</tbody></table>';
+
+    document.getElementById('registerCancelBtn')?.addEventListener('click', () => {
+        document.getElementById('registerModal').style.display = 'none';
+    });
+
+    document.getElementById('closePaymentBtn')?.addEventListener('click', () => {
+        document.getElementById('registerModal').style.display = 'none';
+    });
+
+    document.getElementById('registerSubmitBtn')?.addEventListener('click', async () => {
+        const name = document.getElementById('registerNameInput').value.trim();
+        const errDiv = document.getElementById('registerError');
+        errDiv.style.display = 'none';
+        if (!name) { errDiv.textContent = '請輸入名稱'; errDiv.style.display = 'block'; return; }
+        if (await isParticipantFull()) {
+            errDiv.textContent = `⚠️ 參賽人數已達上限（${MAX_PARTICIPANTS} 人），暫時無法報名。`;
+            errDiv.style.display = 'block'; return;
         }
-        html += '<h3 style="margin-bottom:12px;">👥 參賽者派彩結果</h3>';
-        if (betError || !bets || bets.length === 0) html += '<div class="info-note">該場未有已結算嘅投注紀錄</div>';
-        else {
-            const sortedBets = [...bets].sort((a, b) => (b.payout || 0) - (a.payout || 0));
-            html += '<table style="width:100%; border-collapse:collapse; font-size:0.8rem;">';
-            html += '<thead><tr style="background:#e6f7ec;"><th style="padding:8px; text-align:left;">參賽者</th><th style="padding:8px; text-align:left;">投注內容</th><th style="padding:8px; text-align:right;">派彩</th></tr></thead><tbody>';
-            sortedBets.forEach(b => {
-                const fd = b.flexible_data || {};
-                const horses = fd.horses ? fd.horses.split(',').join('、') : '-';
-                const comboType = fd.comboType === 'banker' ? `膽拖(膽${fd.banker})` : (fd.comboType === 'all' ? '互串' : '');
-                const payout = b.payout || 0;
-                const payoutColor = payout > 0 ? '#16a34a' : '#64748b';
-                html += `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px;">${b.participant}</td><td style="padding:8px;">🐎 ${horses} ${comboType}</td><td style="padding:8px; text-align:right; color:${payoutColor}; font-weight:bold;">$${payout}</td></tr>`;
-            });
-            html += '</tbody></table>';
-        }
-        document.getElementById('resultDisplay').innerHTML = html;
-    }
-    
-    document.getElementById('loadResultBtn')?.addEventListener('click', loadResultDisplay);
-    document.getElementById('resultRaceDate')?.addEventListener('change', loadResultDisplay);
-    document.getElementById('resultRaceNo')?.addEventListener('change', loadResultDisplay);
-    
-    // ========== 頁面切換與驗證 ==========
-    function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
-    document.getElementById(`${pageId}-page`).classList.add('active-page');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.querySelector(`.nav-btn[data-page="${pageId}"]`).classList.add('active');
-    
-    if (pageId === 'ranking') loadRankingChart();
-    if (pageId === 'detail') loadUserBets();
-    if (pageId === 'stats') { loadStatsForCurrentUser(); loadMonthlyRanking(); }
-    if (pageId === 'result') { loadResultDisplay(); }
-    
-    // ★★★ 修正：管理頁的安全檢查 ★★★
-    if (pageId === 'admin') {
-        const adminAuth = document.getElementById('adminAuth');
-        const adminPanel = document.getElementById('adminPanel');
-        
-        if (!adminUnlocked) {
-            // 未解鎖：強制顯示密碼框，隱藏所有管理內容
-            if (adminAuth) adminAuth.style.display = 'block';
-            if (adminPanel) adminPanel.style.display = 'none';
-        } else {
-            // 已解鎖：隱藏密碼框，顯示管理內容
-            if (adminAuth) adminAuth.style.display = 'none';
-            if (adminPanel) adminPanel.style.display = 'block';
-            loadAdminBets();
-            loadPinManagement();
-            // 如果你有加入報名管理設定，亦可以喺度 load
-            if (typeof loadAdminRegistrationSettings === 'function') loadAdminRegistrationSettings();
-        }
-    }
-}
-    
-    // ========== 事件綁定 ==========
-    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
-    document.getElementById('detailUserSelect')?.addEventListener('change', loadUserBets);
-    document.getElementById('detailRaceDate')?.addEventListener('change', loadUserBets);
-    document.getElementById('detailRaceNo')?.addEventListener('change', loadUserBets);
-    document.getElementById('statsUserSelect')?.addEventListener('change', loadStatsForCurrentUser);
-    document.getElementById('saveCutoffTimeBtn')?.addEventListener('click', saveCutoffTime);
-    document.getElementById('inputRaceNo')?.addEventListener('change', async () => { await initHorseSelects(); document.getElementById('horse1').value = ''; document.getElementById('horse2').value = ''; document.getElementById('horse3').value = ''; await loadFocusHorses(); });
-
-    // ===== 自助報名系統 =====
-let currentWhatsapp = '61425110595';
-async function loadRegistrationSettings() {
-    try {
-        const { data } = await supabaseClient.from('system_settings').select('key, value').in('key', ['registration_open', 'admin_whatsapp']);
-        if (data) {
-            const isOpen = data.find(d => d.key === 'registration_open')?.value === 'true';
-            const waNum = data.find(d => d.key === 'admin_whatsapp')?.value;
-            if (waNum) currentWhatsapp = waNum;
-
-            const btn = document.getElementById('openRegisterBtn');
-            if (btn) btn.style.display = isOpen ? 'block' : 'none';
-        }
-    } catch (e) { console.error("載入報名設定失敗", e); }
-}
-
-function openRegisterModal(e) {
-    if (e) e.preventDefault();
-    document.getElementById('registerFormArea').style.display = 'block';
-    document.getElementById('registerPaymentArea').style.display = 'none';
-    document.getElementById('registerNameInput').value = '';
-    document.getElementById('registerError').style.display = 'none';
-    document.getElementById('registerModal').style.display = 'flex';
-    setTimeout(() => document.getElementById('registerNameInput').focus(), 100);
-}
-
-function closeRegisterModal() {
-    document.getElementById('registerModal').style.display = 'none';
-}
-
-async function submitRegister() {
-    const nameInput = document.getElementById('registerNameInput');
-    const name = nameInput.value.trim();
-    const errorDiv = document.getElementById('registerError');
-    const submitBtn = document.getElementById('registerSubmitBtn');
-
-    // 清除舊有錯誤
-    errorDiv.style.display = 'none';
-    errorDiv.textContent = '';
-
-    // 1. 基本驗證
-    if (!name) {
-        errorDiv.textContent = '請輸入名稱';
-        errorDiv.style.display = 'block';
-        return;
-    }
-    if (name.length > 15) {
-        errorDiv.textContent = '名稱不能超過 15 個字';
-        errorDiv.style.display = 'block';
-        return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = '處理中...';
-
-    try {
-        // 2. 檢查名稱是否重複
-        const { data: existing, error: checkError } = await supabaseClient
-            .from('participants')
-            .select('name')
-            .eq('name', name);
-
-        if (checkError) throw checkError;
-
-        if (existing && existing.length > 0) {
-            errorDiv.textContent = '❌ 此名稱已被使用，請換一個。';
-            errorDiv.style.display = 'block';
-            submitBtn.disabled = false;
-            submitBtn.textContent = '確認報名';
-            return;
-        }
-
-        // 3. 寫入資料庫 (預設 PIN 為 0000，預設為未審核)
-        const { error: insertError } = await supabaseClient
-            .from('participants')
-            .insert([{ 
-                name: name, 
-                pin: '0000',
-                is_approved: false // 強制設為未審核
-            }]);
-
-        if (insertError) throw insertError;
-
-        // 4. 切換 UI 顯示付款區塊
+        const { data: dup } = await supabaseClient.from('participants').select('name').eq('name', name).limit(1);
+        if (dup && dup.length > 0) { errDiv.textContent = '此名稱已被使用'; errDiv.style.display = 'block'; return; }
+        const { error } = await supabaseClient.from('participants').insert([{ name, pin: '0000', is_approved: false }]);
+        if (error) { errDiv.textContent = '報名失敗: ' + error.message; errDiv.style.display = 'block'; return; }
         document.getElementById('registerFormArea').style.display = 'none';
         document.getElementById('registerPaymentArea').style.display = 'block';
-
-        // 5. 生成 WhatsApp 連結 (替換為你嘅澳洲號碼)
-        const adminWhatsapp = '61425110595'; 
-        const waText = encodeURIComponent(`你好，我係 Logic Horse 新參賽者「${name}」，已入數，附上付款截圖：`);
-        const waUrl = `https://wa.me/${adminWhatsapp}?text=${waText}`;
-        
-        // 綁定落 WhatsApp 按鈕
-        document.getElementById('whatsappSendBtn').href = waUrl;
-
-        // 6. 重新載入登入選單，並預填名字 (方便佢關閉視窗後登入)
-        if (typeof loadLoginParticipants === 'function') {
-            await loadLoginParticipants();
+        // 設定 WhatsApp 連結
+        const waBtn = document.getElementById('whatsappSendBtn');
+        if (waBtn) {
+            const msg = encodeURIComponent(`你好，我已報名 Logic Horse 龍虎榜。參賽者名稱：${name}。報名費 $50 已付款，附上截圖。`);
+            waBtn.href = `https://wa.me/?text=${msg}`;
         }
-        document.getElementById('loginParticipantSelect').value = name;
-        
-        // 7. 自動將預設 PIN 填埋落去，等佢一撳就登入到
-        const pinInput = document.getElementById('loginPinInput');
-        if (pinInput) pinInput.value = '0000';
-
-    } catch (err) {
-        console.error("報名失敗:", err);
-        errorDiv.textContent = '❌ 系統錯誤，請稍後再試。';
-        errorDiv.style.display = 'block';
-    } finally {
-        // 恢復按鈕狀態
-        submitBtn.disabled = false;
-        submitBtn.textContent = '確認報名';
-    }
-}
-
-// 綁定報名事件
-document.getElementById('registerSubmitBtn')?.addEventListener('click', submitRegister);
-document.getElementById('registerCancelBtn')?.addEventListener('click', closeRegisterModal);
-document.getElementById('closePaymentBtn')?.addEventListener('click', closeRegisterModal);
-document.getElementById('registerNameInput')?.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') submitRegister();
-});
-
-    async function loadAdminRegistrationSettings() {
-    const { data } = await supabaseClient.from('system_settings').select('key, value').in('key', ['registration_open', 'payment_link']);
-    if (data) {
-        const isOpen = data.find(d => d.key === 'registration_open')?.value === 'true';
-        const payLink = data.find(d => d.key === 'payment_link')?.value || '';
-
-        const linkInput = document.getElementById('paymentLinkInput');
-        if (linkInput) linkInput.value = payLink;
-
-        const toggleBtn = document.getElementById('toggleRegistrationBtn');
-        if (toggleBtn) {
-            toggleBtn.innerText = isOpen ? '🔴 截止報名' : '🟢 開放報名';
-            toggleBtn.style.background = isOpen ? '#be123c' : '#1e6f3f';
-        }
-
-        const statusDiv = document.getElementById('registrationStatusMsg');
-        if (statusDiv) {
-            statusDiv.innerHTML = `目前狀態：<strong>${isOpen ? '接受報名中' : '已截止報名'}</strong>`;
-        }
-    }
-}
-
-// 儲存付款連結
-document.getElementById('savePaymentLinkBtn')?.addEventListener('click', async () => {
-    const link = document.getElementById('paymentLinkInput').value.trim();
-    const { error } = await supabaseClient.from('system_settings').upsert({ key: 'payment_link', value: link }, { onConflict: 'key' });
-    if (error) alert("儲存失敗: " + error.message);
-    else alert("✅ 付款連結已更新");
-});
-
-// 切換報名狀態
-document.getElementById('toggleRegistrationBtn')?.addEventListener('click', async () => {
-    const { data } = await supabaseClient.from('system_settings').select('value').eq('key', 'registration_open').single();
-    const newStatus = data.value === 'true' ? 'false' : 'true';
-    
-    await supabaseClient.from('system_settings').upsert({ key: 'registration_open', value: newStatus }, { onConflict: 'key' });
-    
-    await loadAdminRegistrationSettings();
-    await loadRegistrationSettings(); // 更新前端的按鈕顯示
-    alert(`✅ 已${newStatus === 'true' ? '開放' : '截止'}報名`);
-});
-
-    // ===== 監聽參賽者資料表變化 (Real-time) =====
-function setupParticipantsRealtime() {
-    supabaseClient
-        .channel('public:participants')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'participants' }, payload => {
-            console.log('🔄 偵測到參賽者資料變動，自動刷新名單！', payload);
-            
-            // 當有人新增或修改時，自動刷新所有名單
-            loadParticipants();
-            if (typeof loadLoginParticipants === 'function') loadLoginParticipants();
-        })
-        .subscribe();
-}
-    
-    // ========== 頁面初始化 ==========
-window.onload = async () => {
-    if (sessionStorage.getItem('resultUnlocked') === 'true') resultUnlocked = true;
-    
-    const emptyOpts = '<option value="">-- 請選擇 --</option>';
-    ['horse1', 'horse2', 'horse3', 'bankerHorseSelect'].forEach(id => { 
-        const el = document.getElementById(id); 
-        if (el) el.innerHTML = emptyOpts; 
+        await loadParticipants();
+        await loadLoginParticipants();
     });
-    
-    const loadingOpts = '<option value="">載入中...</option>';
-    ['rankRaceNo', 'inputRaceNo', 'resultRaceNo', 'detailRaceNo'].forEach(id => { 
-        const el = document.getElementById(id); 
-        if (el) el.innerHTML = loadingOpts; 
-    });
-    
-    // 載入各項數據
-    await loadParticipants();
-    await loadRaceDays();
-    await initRaceNoSelects();
-    await loadRankingChart();
-    bindBetFormEvents();
-    await loadCutoffTime();
-    
-    if (typeof initCountdown === 'function') initCountdown();
-    await applyInputLockStatus();
-    
-    // PIN 登入初始化
-    await loadLoginParticipants();
-    const isLoggedIn = await checkLoginStatus();
-    if (!isLoggedIn) {
-        document.getElementById('pinLoginArea').style.display = 'block';
-        document.getElementById('betContentArea').style.display = 'none';
+
+    // ============================================================
+    // 新功能：賽期分組 / 淘汰 / 最近 N 賽日 / 人數上限
+    // ============================================================
+    async function getLastNRaceDates(n = STATS_RACE_COUNT) {
+        const { data, error } = await supabaseClient.from('race_days').select('race_date').order('race_date', { ascending: false }).limit(n);
+        if (error || !data) return [];
+        return data.map(d => d.race_date).sort();
     }
+
+    function groupRaceDays(raceDaysArr) {
+        const periods = [];
+        for (let i = 0; i < raceDaysArr.length; i += RACES_PER_PERIOD) {
+            periods.push({
+                periodNo: Math.floor(i / RACES_PER_PERIOD) + 1,
+                dates: raceDaysArr.slice(i, i + RACES_PER_PERIOD).map(d => d.race_date)
+            });
+        }
+        return periods;
+    }
+
+    async function isParticipantFull() {
+        try {
+            const { count, error } = await supabaseClient.from('participants').select('*', { count: 'exact', head: true });
+            if (error) return false;
+            return (count || 0) >= MAX_PARTICIPANTS;
+        } catch (e) { return false; }
+    }
+
+    async function eliminateBottomFive(raceDates, periodNo) {
+        const { data: parts } = await supabaseClient.from('participants').select('id, name').eq('is_eliminated', false);
+        if (!parts || parts.length <= ELIMINATE_COUNT) return [];
+        const { data: bets } = await supabaseClient.from('bets').select('participant, payout, amount, refund_amount').in('race_date', raceDates).range(0, 99999);
+        const stats = {};
+        parts.forEach(p => stats[p.name] = { id: p.id, name: p.name, profit: 0 });
+        (bets || []).forEach(b => {
+            if (stats[b.participant]) {
+                const stake = (b.amount || 0) - (b.refund_amount || 0);
+                stats[b.participant].profit += (b.payout || 0) - stake;
+            }
+        });
+        const sorted = Object.values(stats).sort((a, b) => a.profit - b.profit);
+        const eliminated = sorted.slice(0, ELIMINATE_COUNT);
+        for (const p of eliminated) {
+            await supabaseClient.from('participants').update({ is_eliminated: true, eliminated_at: raceDates[raceDates.length - 1], eliminated_period: periodNo }).eq('id', p.id);
+        }
+        return eliminated;
+    }
+
+    async function checkAndEliminate() {
+        try {
+            const { data: raceDaysArr } = await supabaseClient.from('race_days').select('race_date').order('race_date', { ascending: true });
+            if (!raceDaysArr || raceDaysArr.length < ELIMINATE_AFTER) return;
+            const periods = groupRaceDays(raceDaysArr);
+            let eliminatedPeriods = [];
+            try {
+                const { data: setting } = await supabaseClient.from('system_settings').select('value').eq('key', 'eliminated_periods').single();
+                eliminatedPeriods = JSON.parse(setting?.value || '[]');
+            } catch (e) { eliminatedPeriods = []; }
+            const todayHK = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+            for (const period of periods) {
+                if (period.dates.length < ELIMINATE_AFTER) continue;
+                if (eliminatedPeriods.includes(period.periodNo)) continue;
+                const fourthDate = period.dates[ELIMINATE_AFTER - 1];
+                if (todayHK <= fourthDate) continue;
+                const eliminated = await eliminateBottomFive(period.dates.slice(0, ELIMINATE_AFTER), period.periodNo);
+                eliminatedPeriods.push(period.periodNo);
+                await supabaseClient.from('system_settings').upsert([{ key: 'eliminated_periods', value: JSON.stringify(eliminatedPeriods) }], { onConflict: 'key' });
+                console.log(`[淘汰] 第 ${period.periodNo} 期已淘汰：`, eliminated.map(p => p.name).join('、'));
+            }
+        } catch (err) { console.error('[checkAndEliminate] 錯誤:', err); }
+    }
+
+    window.manualCheckEliminate = async () => {
+        await checkAndEliminate();
+        alert('✅ 已檢查淘汰');
+        await loadParticipants();
+        await loadMonthlyRanking();
+    };
+
+    // ========== 事件綁定 ==========
+    function bindNavEvents() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const page = btn.dataset.page;
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+                document.getElementById(`${page}-page`)?.classList.add('active-page');
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (page === 'ranking') loadRankingChart();
+                if (page === 'detail') loadUserBets();
+                if (page === 'stats') { loadStatsForCurrentUser(); loadMonthlyRanking(); }
+            });
+        });
+        document.querySelector('.nav-btn[data-page="ranking"]')?.classList.add('active');
+    }
+
     document.getElementById('loginBtn')?.addEventListener('click', handleLogin);
-    document.getElementById('loginPinInput')?.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') handleLogin();
-    });
     document.getElementById('logoutBtn')?.addEventListener('click', handleLogout);
-    bindChangePinEvents();
-    
-    // 載入報名設定 (如果有加嘅話)
-    if (typeof loadRegistrationSettings === 'function') await loadRegistrationSettings();
+    document.getElementById('saveCutoffTimeBtn')?.addEventListener('click', saveCutoffTime);
 
-    // 啟動實時監聽
-    setupParticipantsRealtime();
+    document.getElementById('savePaymentLinkBtn')?.addEventListener('click', async () => {
+        const link = document.getElementById('paymentLinkInput').value.trim();
+        await supabaseClient.from('system_settings').upsert([{ key: 'payment_link', value: link }], { onConflict: 'key' });
+        alert('✅ 付款連結已儲存');
+    });
 
-    // 預設顯示首頁
-    showPage('ranking');
+    document.getElementById('toggleRegistrationBtn')?.addEventListener('click', async () => {
+        const { data } = await supabaseClient.from('system_settings').select('value').eq('key', 'registration_open').single();
+        const cur = data?.value !== 'false';
+        await supabaseClient.from('system_settings').upsert([{ key: 'registration_open', value: cur ? 'false' : 'true' }], { onConflict: 'key' });
+        document.getElementById('toggleRegistrationBtn').textContent = cur ? '🟢 開放報名' : '🔴 截止報名';
+        document.getElementById('registrationStatusMsg').textContent = cur ? '⛔ 報名已截止' : '✅ 報名已開放';
+    });
 
-    // ★★★ 終極強制安全檢查 (最尾執行，確保蓋過所有設定) ★★★
-    const adminPanel = document.getElementById('adminPanel');
-    const adminAuth = document.getElementById('adminAuth');
-    
-    if (adminUnlocked === false) {
-        if (adminPanel) adminPanel.style.display = 'none';
-        if (adminAuth) adminAuth.style.display = 'block';
-        console.log("安全檢查：未解鎖，已強制隱藏管理面板。");
-    } else {
-        if (adminPanel) adminPanel.style.display = 'block';
-        if (adminAuth) adminAuth.style.display = 'none';
+    document.getElementById('detailRaceDate')?.addEventListener('change', loadUserBets);
+    document.getElementById('detailUserSelect')?.addEventListener('change', loadUserBets);
+    document.getElementById('detailRaceNo')?.addEventListener('change', loadUserBets);
+    document.getElementById('statsUserSelect')?.addEventListener('change', loadStatsForCurrentUser);
+    document.getElementById('inputRaceNo')?.addEventListener('change', initHorseSelects);
+
+    document.getElementById('loadResultBtn')?.addEventListener('click', async () => {
+        const date = document.getElementById('resultRaceDate').value;
+        const no = document.getElementById('resultRaceNo').value;
+        const display = document.getElementById('resultDisplay');
+        display.innerHTML = '<div class="info-note">載入中...</div>';
+        try {
+            const { data, error } = await supabaseClient.from('race_results').select('*').eq('race_date', date).eq('race_no', parseInt(no)).limit(1);
+            if (error) throw error;
+            if (!data || data.length === 0) { display.innerHTML = '<div class="info-note">尚無賽果資料</div>'; return; }
+            const r = data[0];
+            let html = `<div class="info-note"><strong>賽果</strong><br>`;
+            html += `🥇 冠軍: ${r.winner || '-'}<br>🥈 亞軍: ${r.second || '-'}<br>🥉 季軍: ${r.third || '-'}<br>`;
+            if (r.payouts) html += `<br><strong>派彩:</strong><br>${Object.entries(r.payouts).map(([k, v]) => `${k}: $${v}`).join('<br>')}`;
+            html += `</div>`;
+            display.innerHTML = html;
+        } catch (err) { display.innerHTML = `<div class="info-note">載入失敗：${err.message}</div>`; }
+    });
+
+    // ========== 初始化 ==========
+    async function initApp() {
+        bindNavEvents();
+        bindChangePinEvents();
+        bindBetFormEvents();
+        await loadCutoffTime();
+        await loadParticipants();
+        await loadLoginParticipants();
+        await loadRaceDays();
+        initCountdown();
+        await checkLoginStatus();
+        loadRankingChart();
     }
-};
+
+    initApp();
 </script>
 </body>
 </html>
