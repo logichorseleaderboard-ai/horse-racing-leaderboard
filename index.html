@@ -1395,14 +1395,20 @@
 
     // ========== 管理頁面 ==========
     async function verifyAdmin() {
-      const pwd = document.getElementById('adminPwd').value;
-      const { data, error } = await supabaseClient.rpc('admin_load_bets', { p_pwd: pwd });
-      if (error || !data?.ok) { alert('❌ 管理密碼錯誤'); return; }
-      adminPwd = pwd;
-      adminUnlocked = true;
-      document.getElementById('adminAuth').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'block';
-      await Promise.all([loadAdminBets(), loadPinManagement(), loadCutoffTime(), loadParticipants(), loadRaceDays()]);
+        const pwd = document.getElementById('adminPwd').value;
+        const { data, error } = await supabaseClient.rpc('admin_load_bets', { p_pwd: pwd });
+        if (error || !data?.ok) { alert('❌ 管理密碼錯誤'); return; }
+        adminPwd = pwd;
+        adminUnlocked = true;
+        document.getElementById('adminAuth').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        await Promise.all([loadAdminBets(), loadPinManagement(), loadCutoffTime(), loadParticipants(), loadRaceDays()]);
+
+        // ===== 同步報名按鈕初始狀態 =====
+        const { data: regData } = await supabaseClient.from('system_settings').select('value').eq('key', 'registration_open').single();
+        const isOpen = regData?.value !== 'false';
+        document.getElementById('toggleRegistrationBtn').textContent = isOpen ? '🔴 截止報名' : '🟢 開放報名';
+        document.getElementById('registrationStatusMsg').textContent = isOpen ? '✅ 報名已開放' : '⛔ 報名已截止';
     }
 
     async function loadAdminBets() {
@@ -1634,7 +1640,8 @@
             const map = {
                 duplicate: '此名稱已被使用',
                 full: '⚠️ 參賽人數已達上限（15 人），暫時無法報名。',
-                empty_name: '請輸入名稱'
+                empty_name: '請輸入名稱',
+                registration_closed: '⛔ 報名已截止，暫時無法報名。'
             };
             errDiv.textContent = map[data?.error] || ('報名失敗: ' + (error?.message || data?.error || '未知錯誤'));
             errDiv.style.display = 'block';
