@@ -178,6 +178,11 @@
                     <label>投注原因 <span style="color:#ef4444;">*</span>（必須 20 字或以上）</label>
                     <textarea id="betReason" rows="3" required minlength="20" placeholder="請填寫投注原因（最少 20 字）"></textarea>
                     <div id="reasonCharCount" class="bet-limit">已輸入 0 字</div>
+                    <div class="form-group">
+                        <label>上傳圖片（可選）</label>
+                        <input type="file" id="betImageInput" accept="image/jpeg,image/png,image/webp" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 12px;">
+                        <div id="betImagePreview" style="margin-top: 8px;"></div>
+                    </div>
                 </div>
                 <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap;">
                     <button type="submit" id="submitBtn" style="flex: 1; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap;">確認投注 (總額 $120)</button>
@@ -832,7 +837,7 @@
         if (formTitle) formTitle.textContent = '✍️ 自由分配注數 (每注$10，總額固定$120)';
         const msg = document.getElementById('betFormMessage');
         if (msg) msg.innerHTML = '';
-        resetBetForm();
+        resetBetForm();  // 呢個已經會清圖片
     }
 
     function resetBetForm() {
@@ -849,6 +854,11 @@
         if (charCount) { charCount.textContent = '已輸入 0 字'; charCount.style.color = ''; }
         const allRadio = document.querySelector('input[name="comboType"][value="all"]'); if (allRadio) allRadio.checked = true;
         const bankerDiv = document.getElementById('bankerSelectDiv'); if (bankerDiv) bankerDiv.style.display = 'none';
+        // 清除圖片
+        const imageInput = document.getElementById('betImageInput');
+        if (imageInput) imageInput.value = '';
+        const imagePreview = document.getElementById('betImagePreview');
+        if (imagePreview) imagePreview.innerHTML = '';
         validateTotalUnits();
     }
 
@@ -971,6 +981,22 @@
                 const len = reasonInput.value.trim().length;
                 charCount.textContent = `已輸入 ${len} 字${len < REASON_MIN_LEN ? `（尚差 ${REASON_MIN_LEN - len} 字）` : ' ✅'}`;
                 charCount.style.color = len < REASON_MIN_LEN ? '#b91c1c' : '#16a34a';
+            });
+        }
+        const imageInput = document.getElementById('betImageInput');
+        const imagePreview = document.getElementById('betImagePreview');
+        if (imageInput && imagePreview) {
+            imageInput.addEventListener('change', () => {
+                imagePreview.innerHTML = '';
+                const file = imageInput.files?.[0];
+                if (!file) return;
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('圖片大小不可超過 2MB');
+                    imageInput.value = '';
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                imagePreview.innerHTML = `<img src="${url}" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 1px solid #e2e8f0;">`;
             });
         }
     }
@@ -1192,7 +1218,7 @@
     }
 
     // ========== 投注詳情 ==========
-    async function loadUserBets() {
+        async function loadUserBets() {
         const user = document.getElementById('detailUserSelect').value;
         const raceDate = document.getElementById('detailRaceDate').value;
         const raceNo = document.getElementById('detailRaceNo').value;
@@ -1276,7 +1302,9 @@
             const actualStake = (b.amount || 0) - (b.refund_amount || 0);
             const stakeDisplay = b.refund_amount > 0 ? `$${actualStake}（原 $${b.amount}，退款 $${b.refund_amount}）` : `$${actualStake}`;
 
-            html += `<div class="card" style="border-left:4px solid ${borderColor}; margin-bottom:12px;"><div><strong>📅 ${b.race_date} 第 ${b.race_no} 場</strong></div><div>👤 參賽者: ${b.participant}</div><div>${selectedHorses}</div><div>${allocation}</div>${reasonText ? `<div>${reasonText}</div>` : ''}${refundMsg}<div>💰 投注金額: ${stakeDisplay}</div><div>💰 派彩: $${displayPayout}</div></div>`;
+            const imageHtml = b.image_url ? `<div style="margin-top: 8px;"><div style="font-size: 0.75rem; color: #64748b; margin-bottom: 4px;">🖼️ 圖片</div><img src="${b.image_url}" style="max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer;" onclick="window.open('${b.image_url}', '_blank')"></div>` : '';
+
+            html += `<div class="card" style="border-left:4px solid ${borderColor}; margin-bottom:12px;"><div><strong>📅 ${b.race_date} 第 ${b.race_no} 場</strong></div><div>👤 參賽者: ${b.participant}</div><div>${selectedHorses}</div><div>${allocation}</div>${reasonText ? `<div>${reasonText}</div>` : ''}${imageHtml}${refundMsg}<div>💰 投注金額: ${stakeDisplay}</div><div>💰 派彩: $${displayPayout}</div></div>`;
         }
         document.getElementById('detailList').innerHTML = html;
     }
@@ -1317,11 +1345,26 @@
         units: { win: winUnits, place: placeUnits, quinella: quinellaGroups, quinellaPlace: quinellaPlaceGroups, winActual: winActual, placeActual: placeActual, quinellaActual: quinellaGroups * multiplier, quinellaPlaceActual: quinellaPlaceGroups * multiplier }
       };
 
+      // ===== 上傳圖片（如果有）=====
+      let imageUrl = null;
+      const imageFile = document.getElementById('betImageInput')?.files?.[0];
+      if (imageFile) {
+          const ext = imageFile.name.split('.').pop().toLowerCase();
+          const fileName = `${loggedInUser}_${Date.now()}.${ext}`;
+          const { error: upErr } = await supabaseClient.storage
+              .from('bet-images')
+              .upload(fileName, imageFile, { cacheControl: '3600', upsert: false });
+          if (upErr) { alert('圖片上傳失敗: ' + upErr.message); return; }
+          const { data: pub } = supabaseClient.storage.from('bet-images').getPublicUrl(fileName);
+          imageUrl = pub.publicUrl;
+      }
+
       const { data, error } = await supabaseClient.rpc('save_bet', {
-        p_name: loggedInUser, p_pin: window._loggedPin || '',
-        p_bet_id: (isEditing && editingId) ? editingId : null,
-        p_race_date: raceDate, p_race_no: raceNo,
-        p_flexible_data: flexibleData, p_reason: reason
+          p_name: loggedInUser, p_pin: window._loggedPin || '',
+          p_bet_id: (isEditing && editingId) ? editingId : null,
+          p_race_date: raceDate, p_race_no: raceNo,
+          p_flexible_data: flexibleData, p_reason: reason,
+          p_image_url: imageUrl
       });
       if (error || !data?.ok) {
         const map = { limit_reached: "⚠️ 每人每賽日限投 2 項投注。如需修改，請先刪除現有投注。", reason_too_short: "投注原因不足 20 字", unauthorized: "登入已過期，請重新登入" };
