@@ -179,8 +179,8 @@
                     <textarea id="betReason" rows="3" required minlength="20" placeholder="請填寫投注原因（最少 20 字）"></textarea>
                     <div id="reasonCharCount" class="bet-limit">已輸入 0 字</div>
                     <div class="form-group">
-                        <label>上傳圖片（可選）</label>
-                        <input type="file" id="betImageInput" accept="image/jpeg,image/png,image/webp" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 12px;">
+                        <label>上傳圖片 <span style="color:#ef4444;">*</span>（必須）</label>
+                        <input type="file" id="betImageInput" accept="image/jpeg,image/png,image/webp" required style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 12px;">
                         <div id="betImagePreview" style="margin-top: 8px;"></div>
                     </div>
                 </div>
@@ -817,6 +817,13 @@
         if (fd.comboType === 'banker') { document.querySelector('input[name="comboType"][value="banker"]').checked = true; document.getElementById('bankerSelectDiv').style.display = 'block'; updateBankerSelect(); if (fd.banker) document.getElementById('bankerHorseSelect').value = fd.banker; }
         else { document.querySelector('input[name="comboType"][value="all"]').checked = true; document.getElementById('bankerSelectDiv').style.display = 'none'; }
         document.getElementById('betReason').value = data.reason || '';
+        // 顯示舊圖預覽
+        const imagePreview = document.getElementById('betImagePreview');
+        if (imagePreview) {
+            imagePreview.innerHTML = data.image_url
+                ? `<img src="${data.image_url}" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 1px solid #e2e8f0;"><div style="font-size: 0.7rem; color: #64748b; margin-top: 4px;">（不揀新圖將保留舊圖）</div>`
+                : '';
+        }
         document.getElementById('betReason').dispatchEvent(new Event('input'));
         updateMultiplierDisplay(); validateTotalUnits();
         window.editingBetId = betId;
@@ -1311,71 +1318,99 @@
     
     // ========== 投注提交（含 20 字原因驗證）==========
     document.getElementById('betForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!loggedInUser) { alert("請先登入"); return; }
-      const submitBtn = document.getElementById('submitBtn');
-      const isEditing = submitBtn.dataset.mode === 'edit';
-      const editingId = window.editingBetId;
-      if (!validateTotalUnits()) { alert("總注數必須為12注 (總金額$120)"); return; }
-      const reasonCheck = document.getElementById('betReason').value.trim();
-      if (reasonCheck.length < REASON_MIN_LEN) {
-        alert(`投注原因必須寫夠 ${REASON_MIN_LEN} 字或以上\n（目前 ${reasonCheck.length} 字，尚差 ${REASON_MIN_LEN - reasonCheck.length} 字）`);
-        document.getElementById('betReason').focus();
-        return;
-      }
-      const raceDate = document.getElementById('inputRaceDate').value;
-      const raceNo = parseInt(document.getElementById('inputRaceNo').value);
-      const horses = getSelectedHorses();
-      if (horses.length === 0) { alert("請至少選擇一匹馬"); return; }
-      const comboType = document.querySelector('input[name="comboType"]:checked')?.value;
-      const bankerHorse = (comboType === 'banker') ? document.getElementById('bankerHorseSelect').value : null;
-      const reason = reasonCheck;
-      const winUnits = parseInt(document.getElementById('winUnits').value) || 0;
-      const placeUnits = parseInt(document.getElementById('placeUnits').value) || 0;
-      const quinellaGroups = parseInt(document.getElementById('quinellaUnits').value) || 0;
-      const quinellaPlaceGroups = parseInt(document.getElementById('quinellaPlaceUnits').value) || 0;
-      const multiplier = getComboMultiplier();
-      const horseCount = horses.length;
-      let winActual = 0, placeActual = 0;
-      if (horseCount === 1) { winActual = winUnits; placeActual = placeUnits; }
-      else if (comboType === 'banker' && bankerHorse) { winActual = winUnits; placeActual = placeUnits; }
-      else { winActual = winUnits * horseCount; placeActual = placeUnits * horseCount; }
-      const flexibleData = {
-        horses: horses.join(','), comboType: comboType || null, banker: bankerHorse || null, multiplier: multiplier, horseCount: horseCount,
-        units: { win: winUnits, place: placeUnits, quinella: quinellaGroups, quinellaPlace: quinellaPlaceGroups, winActual: winActual, placeActual: placeActual, quinellaActual: quinellaGroups * multiplier, quinellaPlaceActual: quinellaPlaceGroups * multiplier }
-      };
+        e.preventDefault();
+        if (!loggedInUser) { alert("請先登入"); return; }
+        const submitBtn = document.getElementById('submitBtn');
+        const isEditing = submitBtn.dataset.mode === 'edit';
+        const editingId = window.editingBetId;
 
-      // ===== 上傳圖片（如果有）=====
-      let imageUrl = null;
-      const imageFile = document.getElementById('betImageInput')?.files?.[0];
-      if (imageFile) {
-          const ext = imageFile.name.split('.').pop().toLowerCase();
-          const fileName = `${loggedInUser}_${Date.now()}.${ext}`;
-          const { error: upErr } = await supabaseClient.storage
-              .from('bet-images')
-              .upload(fileName, imageFile, { cacheControl: '3600', upsert: false });
-          if (upErr) { alert('圖片上傳失敗: ' + upErr.message); return; }
-          const { data: pub } = supabaseClient.storage.from('bet-images').getPublicUrl(fileName);
-          imageUrl = pub.publicUrl;
-      }
+        // ===== 新增：圖片必須檢查 =====
+        const imageInput = document.getElementById('betImageInput');
+        const imageFile = imageInput?.files?.[0];
+        if (!imageFile) {
+            if (isEditing && editingId) {
+                // 編輯模式：檢查舊圖是否存在
+                const { data: oldBet } = await supabaseClient.rpc('get_bet', {
+                    p_name: loggedInUser, p_pin: window._loggedPin || '', p_bet_id: editingId
+                });
+                if (!oldBet?.ok || !oldBet.bet?.image_url) {
+                    alert('請上傳圖片（必須）');
+                    imageInput?.focus();
+                    return;
+                }
+                // 舊圖存在，唔使上傳新圖
+            } else {
+                alert('請上傳圖片（必須）');
+                imageInput?.focus();
+                return;
+            }
+        }
+        // ===== 圖片檢查結束 =====
 
-      const { data, error } = await supabaseClient.rpc('save_bet', {
-          p_name: loggedInUser, p_pin: window._loggedPin || '',
-          p_bet_id: (isEditing && editingId) ? editingId : null,
-          p_race_date: raceDate, p_race_no: raceNo,
-          p_flexible_data: flexibleData, p_reason: reason,
-          p_image_url: imageUrl
-      });
-      if (error || !data?.ok) {
-        const map = { limit_reached: "⚠️ 每人每賽日限投 2 項投注。如需修改，請先刪除現有投注。", reason_too_short: "投注原因不足 20 字", unauthorized: "登入已過期，請重新登入" };
-        alert("投注失敗: " + (map[data?.error] || error?.message || '未知錯誤'));
-        return;
-      }
-      alert(isEditing ? "✅ 投注已更新！" : "✅ 投注成功！");
-      if (isEditing) resetEditMode(); else resetBetForm();
-      loadMyBets(); loadUserBets(); loadRankingChart(); loadMonthlyRanking();
+        if (!validateTotalUnits()) { alert("總注數必須為12注 (總金額$120)"); return; }
+        const reasonCheck = document.getElementById('betReason').value.trim();
+        if (reasonCheck.length < REASON_MIN_LEN) {
+            alert(`投注原因必須寫夠 ${REASON_MIN_LEN} 字或以上\n（目前 ${reasonCheck.length} 字，尚差 ${REASON_MIN_LEN - reasonCheck.length} 字）`);
+            document.getElementById('betReason').focus();
+            return;
+        }
+        const raceDate = document.getElementById('inputRaceDate').value;
+        const raceNo = parseInt(document.getElementById('inputRaceNo').value);
+        const horses = getSelectedHorses();
+        if (horses.length === 0) { alert("請至少選擇一匹馬"); return; }
+        const comboType = document.querySelector('input[name="comboType"]:checked')?.value;
+        const bankerHorse = (comboType === 'banker') ? document.getElementById('bankerHorseSelect').value : null;
+        const reason = reasonCheck;
+        const winUnits = parseInt(document.getElementById('winUnits').value) || 0;
+        const placeUnits = parseInt(document.getElementById('placeUnits').value) || 0;
+        const quinellaGroups = parseInt(document.getElementById('quinellaUnits').value) || 0;
+        const quinellaPlaceGroups = parseInt(document.getElementById('quinellaPlaceUnits').value) || 0;
+        const multiplier = getComboMultiplier();
+        const horseCount = horses.length;
+        let winActual = 0, placeActual = 0;
+        if (horseCount === 1) { winActual = winUnits; placeActual = placeUnits; }
+        else if (comboType === 'banker' && bankerHorse) { winActual = winUnits; placeActual = placeUnits; }
+        else { winActual = winUnits * horseCount; placeActual = placeUnits * horseCount; }
+        const flexibleData = {
+            horses: horses.join(','), comboType: comboType || null, banker: bankerHorse || null, multiplier: multiplier, horseCount: horseCount,
+            units: { win: winUnits, place: placeUnits, quinella: quinellaGroups, quinellaPlace: quinellaPlaceGroups, winActual: winActual, placeActual: placeActual, quinellaActual: quinellaGroups * multiplier, quinellaPlaceActual: quinellaPlaceGroups * multiplier }
+        };
+
+        // ===== 上傳圖片（如果有新圖）=====
+        let imageUrl = null;
+        if (imageFile) {
+            const ext = imageFile.name.split('.').pop().toLowerCase();
+            const fileName = `${loggedInUser}_${Date.now()}.${ext}`;
+            const { error: upErr } = await supabaseClient.storage
+                .from('bet-images')
+                .upload(fileName, imageFile, { cacheControl: '3600', upsert: false });
+            if (upErr) { alert('圖片上傳失敗: ' + upErr.message); return; }
+            const { data: pub } = supabaseClient.storage.from('bet-images').getPublicUrl(fileName);
+            imageUrl = pub.publicUrl;
+        }
+
+        const { data, error } = await supabaseClient.rpc('save_bet', {
+            p_name: loggedInUser, p_pin: window._loggedPin || '',
+            p_bet_id: (isEditing && editingId) ? editingId : null,
+            p_race_date: raceDate, p_race_no: raceNo,
+            p_flexible_data: flexibleData, p_reason: reason,
+            p_image_url: imageUrl
+        });
+        if (error || !data?.ok) {
+            const map = {
+                limit_reached: "⚠️ 每人每賽日限投 2 項投注。如需修改，請先刪除現有投注。",
+                reason_too_short: "投注原因不足 20 字",
+                unauthorized: "登入已過期，請重新登入",
+                image_required: "請上傳圖片（必須）"
+            };
+            alert("投注失敗: " + (map[data?.error] || error?.message || '未知錯誤'));
+            return;
+        }
+        alert(isEditing ? "✅ 投注已更新！" : "✅ 投注成功！");
+        if (isEditing) resetEditMode(); else resetBetForm();
+        loadMyBets(); loadUserBets(); loadRankingChart(); loadMonthlyRanking();
     });
-
+    
     document.getElementById('clearBetForm').addEventListener('click', () => {
         if (window.editingBetId) { if (!confirm("確定要取消編輯嗎？修改將不會儲存。")) return; resetEditMode(); }
         else resetBetForm();
