@@ -1458,11 +1458,15 @@
         if (ranking.length === 0) html += `<tr><td colspan="5" style="text-align:center; padding:20px;">📭 尚無投注紀錄</td></tr>`;
         else {
           ranking.forEach((item, idx) => {
-            const roiValue = parseFloat(item.roi);
-            const roiColor = roiValue >= 0 ? '#16a34a' : '#b91c1c';
-            const profitColor = item.total_profit > 0 ? '#16a34a' : (item.total_profit < 0 ? '#b91c1c' : '#475569');
-            let rankDisplay; if (idx === 0) rankDisplay = '🥇'; else if (idx === 1) rankDisplay = '🥈'; else if (idx === 2) rankDisplay = '🥉'; else rankDisplay = `${idx+1}`;
-            html += `<tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 6px 6px; text-align: center;">${rankDisplay}</td><td style="padding: 6px 6px; text-align: left; white-space: nowrap;">${item.name}</td><td style="padding: 6px 6px; text-align: left;">$${item.total_stake}</td><td style="padding: 6px 6px; text-align: left; color: ${profitColor};">$${item.total_profit}</td><td style="padding: 6px 6px; text-align: left; color: ${roiColor};">${item.roi}%</td></tr>`;
+              const roiValue = parseFloat(item.roi);
+              const roiColor = roiValue >= 0 ? '#16a34a' : '#b91c1c';
+              const profitColor = item.total_profit > 0 ? '#16a34a' : (item.total_profit < 0 ? '#b91c1c' : '#475569');
+              let rankDisplay; if (idx === 0) rankDisplay = '🥇'; else if (idx === 1) rankDisplay = '🥈'; else if (idx === 2) rankDisplay = '🥉'; else rankDisplay = `${idx+1}`;
+              html += `<tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 6px 6px; text-align: center;">${rankDisplay}</td><td style="padding: 6px 6px; text-align: left; white-space: nowrap;">${item.name}</td><td style="padding: 6px 6px; text-align: left;">$${item.total_stake}</td><td style="padding: 6px 6px; text-align: left; color: ${profitColor};">$${item.total_profit}</td><td style="padding: 6px 6px; text-align: left; color: ${roiColor};">${item.roi}%</td></tr>`;
+              // 淘汰線（第 10 名之後）
+              if (idx === 9 && ranking.length > 10) {
+                  html += `<tr><td colspan="5" style="padding: 0;"><div style="border-top: 2px dashed #ef4444; margin: 4px 0; position: relative;"><span style="position: absolute; left: 50%; top: -10px; transform: translateX(-50%); background: #ef4444; color: white; font-size: 0.6rem; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">⚠️ 淘汰線（第 11 名起淘汰）</span></div></td></tr>`;
+              }
           });
         }
         html += `</tbody></table></div>`;
